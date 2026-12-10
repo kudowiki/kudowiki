@@ -4,14 +4,15 @@
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { DWREF } from './corpus.ts';
+import { DWREF, FIXTURES } from './corpus.ts';
 
 export interface Scratch {
   root: string;
   cleanup(): void;
 }
 
-export function makeScratch(opts: { data?: boolean; conf?: Record<string, string> } = {}): Scratch {
+/** opts.plugins: extra plugins linked from the fixtures' plugin tree (not in dwref) */
+export function makeScratch(opts: { data?: boolean; conf?: Record<string, string>; plugins?: string[] } = {}): Scratch {
   const root = mkdtempSync(join(tmpdir(), 'kudo-dw-'));
   for (const f of ['bin', 'inc', 'vendor', 'doku.php', 'feed.php', 'index.php', 'VERSION']) symlinkSync(join(DWREF, f), join(root, f));
   mkdirSync(join(root, 'lib/plugins'), { recursive: true });
@@ -19,7 +20,10 @@ export function makeScratch(opts: { data?: boolean; conf?: Record<string, string
   for (const p of readdirSync(join(DWREF, 'lib/plugins'))) {
     if (p !== 'gitbacked') symlinkSync(join(DWREF, 'lib/plugins', p), join(root, 'lib/plugins', p));
   }
-  cpSync(join(DWREF, 'conf'), join(root, 'conf'), { recursive: true });
+  for (const p of opts.plugins ?? []) symlinkSync(join(FIXTURES, 'plugins/lib/plugins', p), join(root, 'lib/plugins', p));
+  // the fixture's users.auth.php holds real accounts; tests write synthetic ones
+  cpSync(join(DWREF, 'conf'), join(root, 'conf'), { recursive: true, filter: (src) => !src.endsWith('/users.auth.php') });
+  writeFileSync(join(root, 'conf/users.auth.php'), '');
   // plain data layout unless the test wants the fixture's pages
   writeFileSync(
     join(root, 'conf/local.php'),

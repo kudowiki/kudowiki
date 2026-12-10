@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+
+  --font: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+
+  --ink: light-dark(#1a1d24, #e6e8ec);
+  --ink-2: light-dark(#3d4350, #c0c5ce);
+  --muted: light-dark(#5f6774, #9198a4);
+  --faint: light-dark(#8f96a2, #646b78);
+
+  --paper: light-dark(#ffffff, #15171c);
+  --rail: light-dark(#f7f7f9, #191b21);
+  --sunken: light-dark(#f3f4f6, #1e2128);
+  --raised: light-dark(#ffffff, #1d2027);
+  --hover: light-dark(#eef0f3, #242830);
+  --press: light-dark(#ffffff, #2b2f38);
+  --line: light-dark(#e4e6ea, #2a2e36);
+  --line-strong: light-dark(#cfd3da, #3b404a);
+
+  --accent: light-dark(#3048c8, #9aabff);
+  --accent-ink: light-dark(#2539a8, #b6c2ff);
+  --accent-tint: light-dark(#edf0fc, #20274a);
+  --accent-line: light-dark(#bcc6f2, #3d4785);
+  --on-accent: light-dark(#ffffff, #0f1430);
+  --missing: light-dark(#b0441b, #f2a07a);
+
+  --add-bg: light-dark(#eaf6ed, #13281b);
+  --add-strong: light-dark(#bde5c7, #21553a);
+  --add-ink: light-dark(#17652f, #86d69d);
+  --del-bg: light-dark(#fcedec, #2d1719);
+  --del-strong: light-dark(#f5c4c1, #6a2a2d);
+  --del-ink: light-dark(#a3271f, #f49f98);
+
+  --ok-bg: light-dark(#edf7f0, #142619);
+  --ok-line: light-dark(#b7dfc2, #28533b);
+  --ok-ink: light-dark(#1c7a3a, #86d69d);
+  --warn-bg: light-dark(#fdf6e7, #2a2114);
+  --warn-line: light-dark(#ecd197, #5b4620);
+  --warn-ink: light-dark(#8d5300, #f0c06a);
+  --err-bg: light-dark(#fdefee, #2d1618);
+  --err-line: light-dark(#f0c0bc, #652b2e);
+  --err-ink: light-dark(#b42318, #f49f98);
+
+  --mark: light-dark(#ffe58f, #5c4a10);
+  --scrim: light-dark(rgb(22 26 38 / .32), rgb(0 0 0 / .55));
+  --shadow-a: light-dark(rgb(20 24 40 / .16), rgb(0 0 0 / .55));
+  --shadow-b: light-dark(rgb(20 24 40 / .07), rgb(0 0 0 / .3));
+  --shadow-pop: 0 16px 40px var(--shadow-a), 0 2px 6px var(--shadow-b);
+  --shadow-press: 0 1px 2px var(--shadow-b), 0 0 0 1px var(--shadow-b);
+
+  --r-sm: 5px;
+  --r: 8px;
+  --r-lg: 12px;
+
+  --topbar: 56px;
+  --sidebar: 17rem;
+  --toc: 14rem;
+  --measure: 42rem;
+  --wide: 50rem;
+  --gutter: 2.5rem;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

@@ -1,0 +1,21 @@
+/* GeSHi token classes as emitted by DokuWiki's highlighter. */
+.wiki pre {
+  --c-kw: light-dark(#7a3db8, #caa6ff);
+  --c-fn: light-dark(#1f5fb0, #8fbaff);
+  --c-str: light-dark(#1b7341, #8fd6a5);
+  --c-num: light-dark(#b0501a, #f2ab7a);
+  --c-com: light-dark(#6b7280, #858d9a);
+  --c-var: light-dark(#a3307a, #f29bd0);
+  --c-sym: light-dark(#4b5260, #aab0bb);
+}
+.wiki pre :is(.kw1, .kw5) { color: var(--c-kw); font-weight: 600; }
+.wiki pre :is(.kw2, .kw6) { color: var(--c-kw); }
+.wiki pre :is(.kw3, .kw4, .kw7, .me1, .me2, .me0) { color: var(--c-fn); }
+.wiki pre :is(.st0, .st_h, .st1, .es0, .es1, .es_h) { color: var(--c-str); }
+.wiki pre :is(.es0, .es1, .es_h) { font-weight: 600; }
+.wiki pre :is(.nu0, .nu8, .nu12, .nu16, .nu19) { color: var(--c-num); }
+.wiki pre :is(.co0, .co1, .co2, .co3, .co4, .coMULTI, .sc-1) { color: var(--c-com); font-style: italic; }
+.wiki pre :is(.re0, .re1, .re2, .re3, .re4, .re5) { color: var(--c-var); }
+.wiki pre :is(.br0, .sy0, .sy1, .sy2, .sy3, .sy4) { color: var(--c-sym); }
+.wiki pre :is(.sc0, .sc1, .sc2) { color: var(--c-fn); }
+.wiki pre .kw1 + .kw1 { font-weight: 600; }
