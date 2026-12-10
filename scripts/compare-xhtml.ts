@@ -43,8 +43,6 @@ const ref = JSON.parse(
 function norm(html: string): string {
   return html
     .replace(/<!-- EDIT[^>]*-->/g, '<!-- EDIT -->')
-    .replace(/([?&](?:amp;)?)tok=[0-9a-f]+(&amp;)?/g, (_m, pre, post) => (post ? pre : ''))
-    .replace(/\?(?=")/g, '')
     .replace(/(<pre class="code [^"]+">)([\s\S]*?)(<\/pre>)/g, (_m, a, body, c) => a + body.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_e: string, n: string) => String.fromCharCode(Number(n))) + c);
 }
 

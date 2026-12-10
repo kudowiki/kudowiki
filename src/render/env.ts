@@ -2,9 +2,11 @@ import { existsSync, statSync } from 'node:fs';
 import type { Wiki } from '../wiki/wiki.ts';
 import { readConfHash } from '../config/conffile.ts';
 import type { PluginRenderer, RenderEnv } from './xhtml.ts';
+import { cookieSalt, mediaToken } from '../wiki/mediamod.ts';
 
 export function renderEnv(wiki: Wiki, base: string, url: string, opts: { firstHeading?: (id: string) => string | null; plugins?: Record<string, PluginRenderer> } = {}): RenderEnv {
   const conf = wiki.paths.conf;
+  let salt: string | null = null;
   return {
     conf: wiki.conf,
     idConf: wiki.idConf,
@@ -30,5 +32,6 @@ export function renderEnv(wiki: Wiki, base: string, url: string, opts: { firstHe
     acronyms: readConfHash(conf, 'acronyms'),
     schemes: wiki.syntax.schemes,
     plugins: opts.plugins ?? {},
+    mediaToken: (id, w, h) => mediaToken((salt ??= cookieSalt(wiki.paths.metadir)), id, w, h),
   };
 }

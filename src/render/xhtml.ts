@@ -21,6 +21,8 @@ export interface RenderEnv {
   acronyms: Map<string, string>;
   schemes: string[];
   plugins: Record<string, PluginRenderer>;
+  /** media_get_token() for resized images */
+  mediaToken(id: string, w: number, h: number): string;
 }
 
 export type PluginRenderer = (r: XhtmlRenderer, data: any, state: number, match: string) => void;
@@ -763,7 +765,7 @@ export class XhtmlRenderer {
     return rawurlencode(id).replace(/%3A/g, ':').replace(/%3B/g, ';').replace(/%2F/g, '/');
   }
 
-  /** ml(); resize tokens are not generated since kudowiki serves its own media */
+  /** ml() */
   ml(id: string, more: { w?: number | null; h?: number | null; cache?: string | null } = {}, direct = true): string {
     const external = mediaIsExternal(id);
     if (!external) id = cleanID(id, this.env.idConf);
@@ -772,6 +774,7 @@ export class XhtmlRenderer {
     if (more.cache && more.cache !== 'cache') q.push('cache=' + rawurlencode(more.cache));
     if (more.w) q.push('w=' + more.w);
     if (more.h) q.push('h=' + more.h);
+    if (external || more.w || more.h) q.push('tok=' + this.env.mediaToken(id, Number(more.w) || 0, Number(more.h) || 0));
     const qs = q.join('&amp;');
     if (external) return `${this.env.base}lib/exe/fetch.php?${qs ? qs + '&amp;' : ''}media=${rawurlencode(id)}`;
     const fid = this.idfilter(id);

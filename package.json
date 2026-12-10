@@ -28,7 +28,8 @@
     "prosemirror-state": "^1.4.4",
     "prosemirror-tables": "^1.8.5",
     "prosemirror-transform": "^1.12.8",
-    "prosemirror-view": "^1.44.3"
+    "prosemirror-view": "^1.44.3",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
