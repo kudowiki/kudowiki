@@ -80,7 +80,9 @@ export class GitBacked {
     message = message.replaceAll('%user%', author.name).replaceAll('%mail%', author.mail).replaceAll('\\n', '\n');
     try {
       this.ensureRepo(author);
-      this.git(author, ['add', file, '-v']);
+      // a deleted file git never tracked cannot be added; staging its removal is a no-op then
+      if (existsSync(file)) this.git(author, ['add', file, '-v']);
+      else this.git(author, ['rm', '--cached', '--ignore-unmatch', '-q', '--', file]);
       this.git(author, ['commit', '--allow-empty', '-av', '-m', message]);
     } catch (e: any) {
       console.error(`gitbacked: commit failed: ${e.stderr || e.message}`);
