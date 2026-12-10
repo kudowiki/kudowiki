@@ -12,6 +12,8 @@ if (!defined('DOKU_NOGZIP')) define('DOKU_NOGZIP', 1);
 chdir(DOKU_INC);
 require_once DOKU_INC . 'inc/init.php';
 ini_set('display_errors', 'stderr');
+// NOSESSION skips auth_setup() in init.php; load the auth backend and ACL ourselves
+auth_setup();
 
 $cmd = $argv[2];
 $in = json_decode(stream_get_contents(STDIN) ?: 'null', true);
@@ -27,7 +29,11 @@ switch ($cmd) {
         break;
     case 'xhtml':
         $out = [];
+        // stdin: {pageid: text|null}; null renders the stored page
         foreach ($in as $name => $text) {
+            global $ID;
+            $ID = cleanID($name);
+            if ($text === null) $text = rawWiki($ID);
             $info = [];
             $out[$name] = p_render('xhtml', p_get_instructions($text), $info);
         }
@@ -61,7 +67,15 @@ switch ($cmd) {
     case 'acl':
         // stdin: [[id, user, [groups]], ...] -> [level, ...]
         $out = [];
-        foreach ($in as [$id, $u, $g]) $out[] = auth_aclcheck($id, $u, $g);
+        // %USER%/%GROUP% rules expand for the logged-in user, so log in as each one
+        global $AUTH_ACL, $USERINFO;
+        foreach ($in as [$id, $u, $g]) {
+            if ($u === '') unset($_SERVER['REMOTE_USER']); else $_SERVER['REMOTE_USER'] = $u;
+            $INPUT = new \dokuwiki\Input\Input();
+            $USERINFO = $u === '' ? null : ['grps' => $g];
+            $AUTH_ACL = auth_loadACL();
+            $out[] = auth_aclcheck($id, $u, $g);
+        }
         break;
     case 'lock':
         // stdin: [[id, user], ...] -> checklock result as that user
