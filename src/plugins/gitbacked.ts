@@ -61,8 +61,16 @@ export class GitBacked {
     return [...pre, ...shellWords(params)];
   }
 
+  // DokuWiki's gitbacked may run git on the same repository at the same time; wait out its index.lock.
   private git(author: GitAuthor, args: string[]): string {
-    return execFileSync(String(this.conf.gitPath || 'git'), [...this.args(author), ...args], { cwd: this.repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return execFileSync(String(this.conf.gitPath || 'git'), [...this.args(author), ...args], { cwd: this.repo, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      } catch (e: any) {
+        if (attempt >= 20 || !String(e.stderr ?? '').includes('index.lock')) throw e;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+      }
+    }
   }
 
   private ignored(file: string): boolean {
