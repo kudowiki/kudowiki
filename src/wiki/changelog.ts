@@ -2,8 +2,9 @@
 // the global _dokuwiki.changes / _media.changes), ported from
 // inc/ChangeLog/ChangeLog.php including external edit detection.
 
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { saveFile, ioLock, ioUnlock, mtime, contentSize, touch, type IoContext } from './io.ts';
+import { appendFileSync, chmodSync, existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { saveFile, ioLock, ioUnlock, mkdirP, mtime, contentSize, touch, type IoContext } from './io.ts';
 
 export const CHANGE = { CREATE: 'C', EDIT: 'E', MINOR: 'e', DELETE: 'D', REVERT: 'R' } as const;
 
@@ -243,7 +244,12 @@ export class ChangeLog {
 
   private write(info: RevInfo, external: boolean) {
     const line = buildLogLine(info);
-    saveFile(this.b.io, this.b.changelogFile, line, true);
+    // The caller holds io_lock() on the local changelog, so append without re-locking.
+    const local = this.b.changelogFile;
+    mkdirP(this.b.io, dirname(local));
+    const existed = existsSync(local);
+    appendFileSync(local, line);
+    if (!existed) chmodSync(local, this.b.io.fmode);
     const g = this.b.globalFile;
     if (external) {
       const gm = mtime(g);

@@ -89,7 +89,9 @@ export class PageStore {
     const log = this.changelog(id);
     if (mtime(file) === currentRevision) {
       const info = log.currentRevisionInfo();
-      if (info && info.date === now()) sleep(1000);
+      // The new revision must come after a just-persisted external entry. DokuWiki only
+      // checks date == time(); an "unknown date" entry is last+1 and can be a second ahead.
+      if (info && info.date >= now()) sleep(Math.min((info.date + 1) * 1000 - Date.now(), 2000));
     }
 
     let newRev: number;
