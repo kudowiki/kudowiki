@@ -129,7 +129,7 @@ ${speculationRules(base)}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
 <button type="button" class="icon-btn drawer-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show pages">${icon('menu')}</button>
-<a class="brand" href="${base}/">${logoMark()}<span class="brand-name">${esc(s.wikiTitle)}</span></a>
+<a class="brand" href="${base}/">${logoMark(s.logoUrl)}<span class="brand-name">${esc(s.wikiTitle)}</span></a>
 <a class="search-trigger" href="${actionUrl(base, 'search')}" data-palette-open>${icon('search')}<span class="search-label">Search</span><kbd class="search-kbd">/</kbd></a>
 <div class="topbar-end">
 <button type="button" class="icon-btn theme-toggle" aria-label="Switch to dark theme" data-theme-toggle>${icon('moon', 'icon i-moon')}${icon('sun', 'icon i-sun')}</button>

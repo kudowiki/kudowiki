@@ -10,7 +10,7 @@ import { actionUrl, pageUrl } from './urls.ts';
 function card(s: Shell, title: string, sub: string, inner: string, extra = ''): string {
   const body = `<div class="auth"><div class="auth-stack">
 <div class="auth-card">
-<div class="auth-head">${logoMark()}<div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></div>
+<div class="auth-head">${logoMark(s.logoUrl)}<div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></div>
 ${s.messages.map((m) => notice(m.level, esc(m.text))).join('')}
 ${inner}
 </div>

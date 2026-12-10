@@ -12,7 +12,7 @@ export function login(s: Shell, username = ''): string {
 <input type="hidden" name="do" value="login">
 <input type="hidden" name="sectok" value="${esc(s.csrf)}">
 <input type="hidden" name="id" value="${esc(s.pageId)}">
-<div class="auth-head">${logoMark()}<div><h1>Log in</h1><p>to edit ${esc(s.wikiTitle)}</p></div></div>
+<div class="auth-head">${logoMark(s.logoUrl)}<div><h1>Log in</h1><p>to edit ${esc(s.wikiTitle)}</p></div></div>
 ${s.messages.map((m) => notice(m.level, esc(m.text))).join('')}
 <label class="field"><span>Username</span><input type="text" name="u" value="${esc(username)}" autocomplete="username" autocapitalize="none" spellcheck="false" required${username ? '' : ' autofocus'}></label>
 <label class="field"><span>Password</span><input type="password" name="p" autocomplete="current-password" required${username ? ' autofocus' : ''}></label>

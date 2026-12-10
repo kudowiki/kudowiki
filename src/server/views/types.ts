@@ -21,6 +21,7 @@ export interface Breadcrumb {
 
 export interface Shell {
   wikiTitle: string;
+  logoUrl?: string | null; // the wiki's own logo from media (wiki:logo.svg etc.), as DokuWiki's template looks it up
   baseUrl: string; // '' or '/subdir', no trailing slash
   pageId: string; // current id ('' on non-page screens)
   pageTitle: string; // used in <title>

@@ -260,10 +260,21 @@ export class App {
     return this.treeLevel(ns, who).map((n) => (n.kind === 'ns' ? { ...n, children: this.fullTree(n.id, who) } : n));
   }
 
+  /** tpl_getMediaFile([':wiki:logo.svg', ':logo.svg', ':wiki:logo.png', ':logo.png']) */
+  logoUrl(): string | null {
+    for (const id of ['wiki:logo.svg', 'logo.svg', 'wiki:logo.png', 'logo.png']) {
+      const f = this.wiki.mediaFN(id);
+      const m = mtime(f);
+      if (m) return `${this.baseUrl}/_media/${id.replace(/:/g, '/')}?v=${m}`;
+    }
+    return null;
+  }
+
   shell(req: Req, id: string, action: string, pageTitle: string): Shell {
     const u = req.who.user ? this.users.get(req.who.user) : undefined;
     return {
       wikiTitle: String(this.wiki.conf.title || 'Wiki'),
+      logoUrl: this.logoUrl(),
       baseUrl: this.baseUrl,
       pageId: id,
       pageTitle,
