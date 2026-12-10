@@ -4,49 +4,62 @@
   --font: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, 'Liberation Mono', monospace;
 
-  --ink: light-dark(#1a1d24, #e6e8ec);
-  --ink-2: light-dark(#3d4350, #c0c5ce);
-  --muted: light-dark(#5f6774, #9198a4);
-  --faint: light-dark(#8f96a2, #646b78);
+  /* Night: the top bar band and other brand surfaces, the same family in both themes. */
+  --night: light-dark(#1d1840, #19152f);
+  --night-2: light-dark(#2a2458, #241f40);
+  --night-ink: #f3f1ff;
+  --night-muted: light-dark(#b9b3dc, #a29db8);
+  --night-line: light-dark(rgb(255 255 255 / .14), rgb(255 255 255 / .09));
+  --night-field: light-dark(rgb(255 255 255 / .09), rgb(255 255 255 / .05));
+  --night-hover: light-dark(rgb(255 255 255 / .12), rgb(255 255 255 / .08));
+  /* Signal: the second dot of the colon, a tally light. Only on night surfaces and highlights. */
+  --signal: light-dark(#f7b52c, #ffc64d);
+  --brand-tile: light-dark(#5a45d8, #5a45d8);
 
-  --paper: light-dark(#ffffff, #15171c);
-  --rail: light-dark(#f7f7f9, #191b21);
-  --sunken: light-dark(#f3f4f6, #1e2128);
-  --raised: light-dark(#ffffff, #1d2027);
-  --hover: light-dark(#eef0f3, #242830);
-  --press: light-dark(#ffffff, #2b2f38);
-  --line: light-dark(#e4e6ea, #2a2e36);
-  --line-strong: light-dark(#cfd3da, #3b404a);
+  --ink: light-dark(#1b1a24, #dbd8e6);
+  --ink-strong: light-dark(#100f18, #f7f5ff);
+  --ink-2: light-dark(#3e3c4c, #bbb7ca);
+  --muted: light-dark(#625f72, #918da3);
+  --faint: light-dark(#8e8b9d, #65627a);
 
-  --accent: light-dark(#3048c8, #9aabff);
-  --accent-ink: light-dark(#2539a8, #b6c2ff);
-  --accent-tint: light-dark(#edf0fc, #20274a);
-  --accent-line: light-dark(#bcc6f2, #3d4785);
-  --on-accent: light-dark(#ffffff, #0f1430);
+  --paper: light-dark(#ffffff, #14121d);
+  --rail: light-dark(#f6f5fa, #0f0d17);
+  --sunken: light-dark(#f2f1f7, #0d0c13);
+  --raised: light-dark(#ffffff, #1c1a27);
+  --hover: light-dark(#ecebf3, #221f2f);
+  --press: light-dark(#ffffff, #2b2839);
+  --line: light-dark(#e3e1ec, #272535);
+  --line-strong: light-dark(#cbc8d8, #3a3749);
+
+  --accent: light-dark(#4c39c6, #ab9eff);
+  --accent-ink: light-dark(#3a29a8, #c6bdff);
+  --accent-tint: light-dark(#efecfd, #231e44);
+  --accent-line: light-dark(#c5bdf3, #463d86);
+  --on-accent: light-dark(#ffffff, #14112c);
   --missing: light-dark(#b0441b, #f2a07a);
 
-  --add-bg: light-dark(#eaf6ed, #13281b);
-  --add-strong: light-dark(#bde5c7, #21553a);
+  --add-bg: light-dark(#eaf6ed, #102419);
+  --add-strong: light-dark(#bde5c7, #1f5136);
   --add-ink: light-dark(#17652f, #86d69d);
-  --del-bg: light-dark(#fcedec, #2d1719);
-  --del-strong: light-dark(#f5c4c1, #6a2a2d);
+  --del-bg: light-dark(#fcedec, #2a1418);
+  --del-strong: light-dark(#f5c4c1, #66272d);
   --del-ink: light-dark(#a3271f, #f49f98);
 
-  --ok-bg: light-dark(#edf7f0, #142619);
-  --ok-line: light-dark(#b7dfc2, #28533b);
+  --ok-bg: light-dark(#edf7f0, #112217);
+  --ok-line: light-dark(#b7dfc2, #264e37);
   --ok-ink: light-dark(#1c7a3a, #86d69d);
-  --warn-bg: light-dark(#fdf6e7, #2a2114);
-  --warn-line: light-dark(#ecd197, #5b4620);
-  --warn-ink: light-dark(#8d5300, #f0c06a);
-  --err-bg: light-dark(#fdefee, #2d1618);
-  --err-line: light-dark(#f0c0bc, #652b2e);
+  --warn-bg: light-dark(#fdf6e5, #261e10);
+  --warn-line: light-dark(#ecd197, #594420);
+  --warn-ink: light-dark(#8d5300, #f5c76e);
+  --err-bg: light-dark(#fdefee, #2a1417);
+  --err-line: light-dark(#f0c0bc, #62292e);
   --err-ink: light-dark(#b42318, #f49f98);
 
-  --mark: light-dark(#ffe58f, #5c4a10);
-  --scrim: light-dark(rgb(22 26 38 / .32), rgb(0 0 0 / .55));
-  --shadow-a: light-dark(rgb(20 24 40 / .16), rgb(0 0 0 / .55));
-  --shadow-b: light-dark(rgb(20 24 40 / .07), rgb(0 0 0 / .3));
-  --shadow-pop: 0 16px 40px var(--shadow-a), 0 2px 6px var(--shadow-b);
+  --mark: light-dark(#ffe49a, #5a4410);
+  --scrim: light-dark(rgb(20 16 44 / .38), rgb(0 0 0 / .6));
+  --shadow-a: light-dark(rgb(24 18 60 / .16), rgb(0 0 0 / .6));
+  --shadow-b: light-dark(rgb(24 18 60 / .07), rgb(0 0 0 / .32));
+  --shadow-pop: 0 18px 44px var(--shadow-a), 0 2px 6px var(--shadow-b);
   --shadow-press: 0 1px 2px var(--shadow-b), 0 0 0 1px var(--shadow-b);
 
   --r-sm: 5px;
@@ -58,7 +71,7 @@
   --toc: 14rem;
   --measure: 42rem;
   --wide: 50rem;
-  --gutter: 2.5rem;
+  --gutter: 2.75rem;
 }
 
 :root[data-theme='light'] { color-scheme: light; }

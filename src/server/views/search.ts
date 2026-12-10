@@ -1,14 +1,9 @@
-import { esc } from './html.ts';
+import { esc, idHtml } from './html.ts';
 import { icon } from './icons.ts';
 import { layout } from './layout.ts';
 import type { SearchHit, Shell } from './types.ts';
 import { pageUrl } from './urls.ts';
 
-export function hitPath(id: string): string {
-  const parts = id.split(':');
-  parts.pop();
-  return parts.join(' / ');
-}
 
 export function search(s: Shell, q: string, hits: SearchHit[]): string {
   const base = s.baseUrl;
@@ -17,7 +12,7 @@ export function search(s: Shell, q: string, hits: SearchHit[]): string {
     .map(
       (h) => `<li class="hit">
 <a class="hit-title" href="${pageUrl(base, h.id)}">${esc(h.title || h.id)}</a>
-<span class="hit-path">${hitPath(h.id) ? esc(hitPath(h.id)) + ' / ' : ''}<span>${esc(h.id.split(':').pop())}</span></span>
+<span class="hit-path">${idHtml(h.id)}</span>
 ${h.snippet ? `<p class="hit-snippet">${h.snippet}</p>` : ''}
 </li>`,
     )

@@ -37,7 +37,8 @@ function isCurrentNs(node: TreeNode, pageId: string): boolean {
 
 export function renderTree(nodes: TreeNode[], base: string, pageId: string, depth = 0): string {
   const items = nodes
-    .map((n) => {
+    .map((node) => {
+      const n = node.title ? node : { ...node, title: node.id.slice(node.id.lastIndexOf(':') + 1) };
       if (n.kind === 'page') {
         const current = n.id === pageId;
         return `<li class="t-page"><a class="t-link" href="${pageUrl(base, n.id)}" title="${esc(n.id)}"${current ? ' aria-current="page"' : ''}>${esc(n.title)}</a></li>`;
@@ -115,8 +116,8 @@ export function layout(s: Shell, body: string, opts: { scripts?: string[] } = {}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1d1840" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19152f" media="(prefers-color-scheme: dark)">
 <script>${THEME_SCRIPT}</script>
 <link rel="preload" href="${base}/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assetUrl(base, 'app.css')}">
@@ -137,12 +138,12 @@ ${userArea(s)}
 </header>
 <div class="frame">
 <nav class="sidebar" id="sidebar" aria-label="Wiki">
-<div class="sidebar-scroll">
 <div class="nav-group">
 ${navItem(actionUrl(base, 'recent'), 'clock', 'Recent changes', s.action === 'recent')}
 ${navItem(actionUrl(base, 'index'), 'list', 'All pages', s.action === 'index')}
 ${navItem(actionUrl(base, 'media'), 'image', 'Media files', s.action === 'media')}
 </div>
+<div class="sidebar-scroll">
 <div class="tree-wrap">${renderTree(s.tree, base, s.pageId)}</div>
 </div>
 </nav>
@@ -158,14 +159,16 @@ ${palette(base)}
 `;
 }
 
-export function crumbs(s: Shell, extra: { label: string; href?: string }[] = []): string {
+/** The page id as a path of namespace links, colon separated so it copies as the id. */
+export function crumbs(s: Shell): string {
+  if (!s.pageId) return '';
   const base = s.baseUrl;
-  const trail = s.breadcrumbs.filter((b) => b.id !== s.pageId);
-  const parts = trail.map((b) =>
-    b.exists ? `<li><a href="${pageUrl(base, b.id)}">${esc(b.title)}</a></li>` : `<li><span>${esc(b.title)}</span></li>`,
-  );
-  for (const e of extra) parts.push(e.href ? `<li><a href="${e.href}">${esc(e.label)}</a></li>` : `<li><span>${esc(e.label)}</span></li>`);
-  if (!parts.length) return '';
-  parts.unshift(`<li><a href="${base}/">${esc(s.wikiTitle)}</a></li>`);
-  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${parts.join('')}</ol></nav>`;
+  const parts = s.pageId.split(':');
+  const items = parts.map((seg, i) => {
+    if (i === parts.length - 1) return `<li aria-current="page"><span class="path-leaf">${esc(seg)}</span></li>`;
+    const b = s.breadcrumbs[i];
+    const href = b?.exists ? pageUrl(base, b.id) : nsUrl(base, parts.slice(0, i + 1).join(':'));
+    return `<li><a href="${href}"${b ? ` title="${esc(b.title)}"` : ''}>${esc(seg)}</a><span class="path-sep">:</span></li>`;
+  });
+  return `<nav class="path" aria-label="Page path"><ol>${items.join('')}</ol><button type="button" class="icon-btn icon-btn-small path-copy" data-copy="${esc(s.pageId)}" title="Copy page ID" aria-label="Copy page ID">${icon('copy')}${icon('check', 'icon i-done')}</button></nav>`;
 }

@@ -79,7 +79,6 @@ function sideHead(base: string, id: string, side: DiffView['left'], cls: string)
 export function diff(s: Shell, d: DiffView, mode: DiffMode = 'sidebyside'): string {
   const base = s.baseUrl;
   const id = s.pageId;
-  const title = s.pageTitle || id;
   const adds = d.lines.filter((l) => l.kind === 'add').length;
   const dels = d.lines.filter((l) => l.kind === 'del').length;
   const changed = adds + dels > 0;
@@ -90,7 +89,7 @@ export function diff(s: Shell, d: DiffView, mode: DiffMode = 'sidebyside'): stri
   const body = `<div class="doc list-page diff-page">
 <div class="doc-head">${crumbs(s) || '<span></span>'}<div class="doc-actions"><a class="btn btn-quiet" href="${pageUrl(base, id, { do: 'revisions' })}">${icon('history')}<span>History</span></a></div></div>
 <header class="view-head">
-<h1>Changes to ${esc(title)}</h1>
+<h1>Changes</h1>
 <p class="view-sub">${changed ? `<span class="delta add">${adds} added</span> <span class="delta del">${dels} removed</span> <span>lines</span>` : 'No differences between these versions.'}</p>
 </header>
 <div class="diff-bar">

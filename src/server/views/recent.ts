@@ -1,5 +1,5 @@
 import { changeType, dayKey, dayLabel, formatTime, sizeChange } from './format.ts';
-import { esc } from './html.ts';
+import { esc, idHtml } from './html.ts';
 import { icon } from './icons.ts';
 import { layout } from './layout.ts';
 import type { RecentRow, Shell } from './types.ts';
@@ -22,7 +22,7 @@ export function recent(s: Shell, rows: RecentRow[], filter: RecentFilter = 'both
 
   const row = (r: RecentRow) => {
     const href = r.media ? mediaUrl(base, r.id) : pageUrl(base, r.id);
-    const ns = r.id.includes(':') ? r.id.slice(0, r.id.lastIndexOf(':')).replaceAll(':', ' / ') : '';
+    const ns = r.id.includes(':') ? r.id.slice(0, r.id.lastIndexOf(':')) : '';
     const diffLink =
       r.type === 'C' || r.type === 'D'
         ? '<span class="icon-btn icon-btn-small" aria-hidden="true"></span>'
@@ -33,7 +33,7 @@ export function recent(s: Shell, rows: RecentRow[], filter: RecentFilter = 'both
     return `<li class="change">
 <time class="change-time" datetime="${new Date(r.date * 1000).toISOString()}">${formatTime(r.date)}</time>
 <div class="change-main">
-<div class="change-top">${r.media ? icon('image', 'icon change-kind') : ''}<a class="change-title" href="${href}">${esc(r.title || r.id)}</a>${ns ? `<span class="change-ns">${esc(ns)}</span>` : ''}${changeType(r.type)}</div>
+<div class="change-top">${r.media ? icon('image', 'icon change-kind') : ''}<a class="change-title" href="${href}">${esc(r.title || r.id)}</a>${ns ? `<span class="change-ns">${idHtml(ns)}</span>` : ''}${changeType(r.type)}</div>
 ${r.summary ? `<p class="change-summary">${esc(r.summary)}</p>` : ''}
 </div>
 <span class="change-user" title="${esc(r.user)}">${esc(r.user)}</span>

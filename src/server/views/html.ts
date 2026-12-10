@@ -13,3 +13,8 @@ export function when(cond: unknown, html: string | (() => string)): string {
   if (!cond) return '';
   return typeof html === 'function' ? html() : html;
 }
+
+/** A page or namespace id with its colons marked up, so it still copies as the id. */
+export function idHtml(id: string): string {
+  return id.split(':').map(esc).join('<span class="path-sep">:</span>');
+}

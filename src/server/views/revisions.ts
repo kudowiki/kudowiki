@@ -13,7 +13,6 @@ export function diffPairUrl(base: string, id: string, older: number, newer: numb
 export function revisions(s: Shell, rows: RevisionRow[]): string {
   const base = s.baseUrl;
   const id = s.pageId;
-  const title = s.pageTitle || id;
 
   const items = rows
     .map((r, i) => {
@@ -39,7 +38,7 @@ ${changes}
   const body = `<div class="doc list-page">
 <div class="doc-head">${crumbs(s) || '<span></span>'}<div class="doc-actions"><a class="btn btn-quiet" href="${pageUrl(base, id)}">${icon('chevronLeft')}<span>Back to page</span></a></div></div>
 <header class="view-head">
-<h1>History of ${esc(title)}</h1>
+<h1>History</h1>
 <p class="view-sub">${rows.length === 1 ? '1 revision' : `${rows.length} revisions`}</p>
 </header>
 ${

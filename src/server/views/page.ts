@@ -69,9 +69,12 @@ export function page(s: Shell, p: PageView): string {
     return layout(s, `<div class="doc">${head}${notes.join('')}${missing(s)}</div>`);
   }
 
-  const meta: string[] = [];
-  if (p.lastModified) meta.push(`<span>Last edited ${timeTag(p.lastModified)}${when(p.lastEditor, () => ` by ${esc(p.lastEditor)}`)}</span>`);
-  meta.push(`<code class="page-id" title="Page ID">${esc(id)}</code>`);
+  // Edit info sits right under the page title, which is the first heading of the content.
+  const meta = p.lastModified
+    ? `<p class="doc-meta">${icon('clock')}<span>Edited ${timeTag(p.lastModified)}${when(p.lastEditor, () => ` by <span class="doc-editor">${esc(p.lastEditor)}</span>`)}</span></p>`
+    : '';
+  const title = /^\s*<h1[\s\S]*?<\/h1>/.exec(p.html);
+  const html = title ? title[0] + meta + p.html.slice(title[0].length) : meta + p.html;
 
   const body = `<div class="doc${hasToc ? ' has-toc' : ''}">
 ${head}
@@ -80,9 +83,8 @@ ${when(notes.length, `<div class="doc-notes">${notes.join('')}</div>`)}
 <div class="doc-main">
 ${when(hasToc, () => `<details class="toc-inline"><summary>${icon('list')}On this page</summary><nav aria-label="On this page">${tocList(toc)}</nav></details>`)}
 <article class="wiki" id="content"${p.rev !== null ? ` data-rev="${p.rev}"` : ''}>
-${p.html}
+${html}
 </article>
-<footer class="doc-foot">${meta.join('')}</footer>
 </div>
 ${when(hasToc, () => `<aside class="toc-rail"><nav class="toc" aria-labelledby="toc-title"><p class="toc-title" id="toc-title">On this page</p>${tocList(toc)}<a class="toc-top" href="#main">Back to top</a></nav></aside>`)}
 </div>

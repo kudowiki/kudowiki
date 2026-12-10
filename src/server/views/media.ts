@@ -27,9 +27,16 @@ export function media(s: Shell, v: MediaView): string {
   const base = s.baseUrl;
   const canUpload = s.perm >= 8;
   const parts = v.ns ? v.ns.split(':') : [];
-  const trail = [`<li><a href="${actionUrl(base, 'media')}">Media files</a></li>`]
-    .concat(parts.map((p, i) => `<li><a href="${actionUrl(base, 'media', { ns: parts.slice(0, i + 1).join(':') })}">${esc(p)}</a></li>`))
-    .join('');
+  // Absolute namespace path (":team:40c3"); the leading colon links to the root.
+  const trail = parts.length
+    ? `<nav class="path" aria-label="Media namespace"><ol><li><a href="${actionUrl(base, 'media')}" title="All media files" class="path-root">:</a></li>${parts
+        .map((p, i) =>
+          i === parts.length - 1
+            ? `<li aria-current="page"><span class="path-leaf">${esc(p)}</span></li>`
+            : `<li><a href="${actionUrl(base, 'media', { ns: parts.slice(0, i + 1).join(':') })}">${esc(p)}</a><span class="path-sep">:</span></li>`,
+        )
+        .join('')}</ol></nav>`
+    : '<span></span>';
 
   const folders = v.namespaces.length
     ? `<ul class="folders">${v.namespaces.map((n) => `<li><a class="folder" href="${actionUrl(base, 'media', { ns: n })}">${icon('folder')}<span>${esc(leafOf(n))}</span></a></li>`).join('')}</ul>`
@@ -50,7 +57,7 @@ export function media(s: Shell, v: MediaView): string {
     : '';
 
   const body = `<div class="doc list-page media-page">
-<div class="doc-head"><nav class="crumbs" aria-label="Media namespace"><ol>${trail}</ol></nav><div class="doc-actions">${upload}</div></div>
+<div class="doc-head">${trail}<div class="doc-actions">${upload}</div></div>
 <header class="view-head"><h1>${v.ns ? esc(leafOf(v.ns)) : 'Media files'}</h1><p class="view-sub">${v.items.length === 1 ? '1 file' : `${v.items.length} files`}${v.namespaces.length ? `, ${v.namespaces.length} ${v.namespaces.length === 1 ? 'folder' : 'folders'}` : ''}</p></header>
 ${folders}
 ${

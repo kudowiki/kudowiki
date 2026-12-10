@@ -63,7 +63,7 @@ function initTheme(): void {
     const theme = effective();
     button?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     if (root.dataset.theme) {
-      const bg = getComputedStyle(body).backgroundColor;
+      const bg = getComputedStyle($('.topbar') ?? body).backgroundColor;
       metas.forEach((m) => (m.content = bg));
     } else {
       metas.forEach((m, i) => (m.content = original[i]));
@@ -118,10 +118,10 @@ function initDrawer(): void {
 function nodeHtml(n: TreeNode, chevron: string): string {
   if (n.kind === 'page') {
     const current = n.id === body.dataset.page ? ' aria-current="page"' : '';
-    return `<li class="t-page"><a class="t-link" href="${pageHref(n.id)}" title="${escapeHtml(n.id)}"${current}>${escapeHtml(n.title)}</a></li>`;
+    return `<li class="t-page"><a class="t-link" href="${pageHref(n.id)}" title="${escapeHtml(n.id)}"${current}>${escapeHtml(n.title || n.id.slice(n.id.lastIndexOf(':') + 1))}</a></li>`;
   }
   const open = Array.isArray(n.children);
-  return `<li class="t-ns" data-ns="${escapeHtml(n.id)}"><div class="t-row"><button type="button" class="t-toggle" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${escapeHtml(n.title)}">${chevron}</button><a class="t-link" href="${pageHref(n.id)}/" title="${escapeHtml(n.id)}">${escapeHtml(n.title)}</a></div>${open ? `<ul class="tree-sub">${n.children!.map((c) => nodeHtml(c, chevron)).join('')}</ul>` : ''}</li>`;
+  return `<li class="t-ns" data-ns="${escapeHtml(n.id)}"><div class="t-row"><button type="button" class="t-toggle" aria-expanded="${open}" aria-label="${open ? 'Collapse' : 'Expand'} ${escapeHtml(n.title || n.id.slice(n.id.lastIndexOf(':') + 1))}">${chevron}</button><a class="t-link" href="${pageHref(n.id)}/" title="${escapeHtml(n.id)}">${escapeHtml(n.title || n.id.slice(n.id.lastIndexOf(':') + 1))}</a></div>${open ? `<ul class="tree-sub">${n.children!.map((c) => nodeHtml(c, chevron)).join('')}</ul>` : ''}</li>`;
 }
 
 async function toggleNs(button: HTMLButtonElement): Promise<void> {
@@ -176,8 +176,9 @@ function initTree(): void {
   const scroller = $('.sidebar-scroll');
   const current = scroller && $('.tree a[aria-current="page"]', scroller);
   if (scroller && current) {
-    const top = current.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
-    if (top > scroller.clientHeight - 48) scroller.scrollTop = top - scroller.clientHeight / 3;
+    // Scroll only as far as needed to bring the current page into view, with a little room below it.
+    const hidden = current.getBoundingClientRect().bottom - scroller.getBoundingClientRect().bottom + 24;
+    if (hidden > 24) scroller.scrollTop += hidden;
   }
 }
 
@@ -239,10 +240,10 @@ function initPalette(): void {
     setActive(items.length ? 0 : -1);
   };
 
-  const pathOf = (id: string) => id.split(':').slice(0, -1).join(' / ');
+  const pathOf = (id: string) => id.split(':').slice(0, -1).map(escapeHtml).join('<span class="path-sep">:</span>');
   const item = (id: string, title: string, snippet = '') => {
     const path = pathOf(id);
-    return `<a class="pal-item" href="${pageHref(id)}" tabindex="-1"><span class="pal-top"><span class="pal-title">${escapeHtml(title || id)}</span>${path ? `<span class="pal-path">${escapeHtml(path)}</span>` : ''}</span>${snippet ? `<span class="pal-snippet">${snippet}</span>` : ''}</a>`;
+    return `<a class="pal-item" href="${pageHref(id)}" tabindex="-1"><span class="pal-top"><span class="pal-title">${escapeHtml(title || id)}</span>${path ? `<span class="pal-path">${path}</span>` : ''}</span>${snippet ? `<span class="pal-snippet">${snippet}</span>` : ''}</a>`;
   };
   const allItem = (q: string) =>
     `<a class="pal-item pal-all" href="${base}/?do=search&amp;q=${encodeURIComponent(q)}" tabindex="-1">${searchIcon}<span>Search all pages for <strong>${escapeHtml(q)}</strong></span></a>`;
@@ -414,7 +415,8 @@ function initHeadings(): void {
   for (const box of $$('.secedit.editbutton_section', article)) {
     const link = box.querySelector<HTMLAnchorElement>('a');
     const section = box.previousElementSibling;
-    const h = section?.previousElementSibling;
+    let h = section?.previousElementSibling;
+    if (h?.classList.contains('doc-meta')) h = h.previousElementSibling;
     if (!link || !section || !/^level\d/.test(section.className) || !h || !/^H[1-5]$/.test(h.tagName)) continue;
     link.className = 'h-edit';
     link.setAttribute('aria-label', `Edit section ${link.title || h.textContent || ''}`.trim());

@@ -49,5 +49,5 @@ export function icon(name: IconName, cls = 'icon'): string {
 
 // The mark is a colon, DokuWiki's namespace separator.
 export function logoMark(): string {
-  return `<svg class="mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7.5" fill="var(--accent)"/><rect x="11" y="6.5" width="6" height="6" rx="2" fill="var(--on-accent)"/><rect x="11" y="15.5" width="6" height="6" rx="2" fill="var(--on-accent)"/></svg>`;
+  return `<svg class="mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="7.5" fill="var(--brand-tile)"/><rect x="11" y="6.5" width="6" height="6" rx="2" fill="#fff"/><rect x="11" y="15.5" width="6" height="6" rx="2" fill="var(--signal)"/></svg>`;
 }

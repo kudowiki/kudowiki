@@ -3,7 +3,7 @@
 
 .edit-page { max-width: calc(var(--wide) + 4.5rem); }
 .edit-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-bottom: 1rem; }
-.edit-head h1 { min-width: 0; font-size: 1.5rem; font-weight: 750; line-height: 1.25; letter-spacing: -.015em; overflow-wrap: break-word; hyphens: auto; }
+.edit-head h1 { min-width: 0; font-size: 1.625rem; font-weight: 800; line-height: 1.2; letter-spacing: -.024em; color: var(--ink-strong); overflow-wrap: break-word; hyphens: auto; }
 .edit-verb { font-weight: 500; color: var(--muted); }
 .lock-info { gap: .375rem; font-size: .8125rem; color: var(--muted); }
 .lock-info .icon { width: .9375rem; height: .9375rem; }
@@ -65,10 +65,10 @@
 .pm-wiki .kw-list { max-width: var(--measure); margin: 0 0 1rem; counter-reset: o1 o2 o3 o4; }
 .pm-wiki .kw-li { position: relative; margin: .25rem 0; padding-left: calc(var(--depth, 1) * 1.5rem); }
 .pm-wiki .kw-li::before { position: absolute; left: calc((var(--depth, 1) - 1) * 1.5rem); }
-.pm-wiki .kw-li-u::before { content: ''; top: .68em; left: calc((var(--depth, 1) - 1) * 1.5rem + .45rem); width: .375rem; height: .375rem; background: var(--faint); border-radius: 50%; }
-.pm-wiki .kw-li-u:is([style*='--depth:2'], [style*='--depth: 2'])::before { background: transparent; border: 1.5px solid var(--faint); }
-.pm-wiki .kw-li-u:is([style*='--depth:3'], [style*='--depth: 3'])::before { border-radius: 1px; }
-.pm-wiki .kw-li-o::before { width: 1.25rem; text-align: right; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pm-wiki .kw-li-u::before { content: ''; top: .6em; left: calc((var(--depth, 1) - 1) * 1.5rem + .4rem); width: .4375rem; height: .4375rem; background: color-mix(in srgb, var(--accent) 70%, var(--paper)); border-radius: 2px; }
+.pm-wiki .kw-li-u:is([style*='--depth:2'], [style*='--depth: 2'])::before { background: transparent; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, var(--paper)); }
+.pm-wiki .kw-li-u:is([style*='--depth:3'], [style*='--depth: 3'])::before { width: .375rem; height: .375rem; background: var(--faint); border: 0; border-radius: 50%; }
+.pm-wiki .kw-li-o::before { width: 1.25rem; text-align: right; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
 .pm-wiki .kw-li-o:is([style*='--depth:1'], [style*='--depth: 1']) { counter-increment: o1; counter-reset: o2; }
 .pm-wiki .kw-li-o:is([style*='--depth:1'], [style*='--depth: 1'])::before { content: counter(o1) '.'; }
 .pm-wiki .kw-li-o:is([style*='--depth:2'], [style*='--depth: 2']) { counter-increment: o2; counter-reset: o3; }

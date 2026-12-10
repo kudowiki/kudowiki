@@ -7,7 +7,6 @@ import { pageUrl } from './urls.ts';
 export function rename(s: Shell, v: RenameView): string {
   const base = s.baseUrl;
   const id = s.pageId;
-  const title = s.pageTitle || id;
   const n = v.backlinks.length;
 
   const backlinks = n
@@ -20,7 +19,7 @@ export function rename(s: Shell, v: RenameView): string {
 
   const body = `<div class="doc list-page move-page">
 <div class="doc-head">${crumbs(s) || '<span></span>'}<div class="doc-actions"><a class="btn btn-quiet" href="${pageUrl(base, id)}">${icon('chevronLeft')}<span>Back to page</span></a></div></div>
-<header class="view-head"><h1>Move ${esc(title)}</h1><p class="view-sub">Give the page a new name or move it to another namespace. Links to it are rewritten automatically and its history moves with it.</p></header>
+<header class="view-head"><h1>Move page</h1><p class="view-sub">Give the page a new name or move it to another namespace. Links to it are rewritten automatically and its history moves with it.</p></header>
 ${v.error ? notice('error', esc(v.error)) : ''}
 <form class="move-form" method="post" action="${pageUrl(base, id)}">
 <input type="hidden" name="do" value="move">

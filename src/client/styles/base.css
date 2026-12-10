@@ -225,7 +225,7 @@ span.icon-btn:hover { background: none; }
 
 /* Form fields */
 .field { display: grid; gap: .375rem; }
-.field > span { font-size: .8125rem; font-weight: 650; color: var(--ink-2); }
+.field > span { font-size: .8125rem; font-weight: 700; color: var(--ink-2); }
 .field small { font-weight: 400; color: var(--muted); }
 input[type='text'], input[type='search'], input[type='password'], input[type='email'], input[type='file'], select, textarea {
   width: 100%;
@@ -247,6 +247,22 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1; }
+:is(input, select, textarea):disabled {
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+  background: var(--sunken);
+  border-style: dashed;
+  border-color: var(--line-strong);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.field:has(> input:disabled) > span::after {
+  content: 'Cannot be changed';
+  margin-left: .5rem;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--faint);
+}
 input[type='search']::-webkit-search-cancel-button { display: none; }
 
 .check { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; color: var(--ink-2); cursor: pointer; }
