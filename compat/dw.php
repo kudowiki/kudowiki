@@ -102,6 +102,29 @@ switch ($cmd) {
         saveWikiText($in['id'], $in['text'], $in['summary'], $in['minor'] ?? false);
         $out = true;
         break;
+    case 'rewrite':
+        // stdin: [{id, origin, pages: [[src,dst]...], media: [...], text}, ...] -> [text, ...]
+        $rw = plugin_load('helper', 'move_rewrite');
+        $out = [];
+        foreach ($in as $job) {
+            p_set_metadata($job['id'], ['plugin_move' => ['origin' => $job['origin'], 'pages' => $job['pages'], 'media' => $job['media']]], false, true);
+            $out[] = $rw->rewrite($job['id'], $job['text']);
+            p_set_metadata($job['id'], ['plugin_move' => []], false, true);
+        }
+        break;
+    case 'move':
+        // stdin: {src, dst, user, read: [ids]} -> movePage, then read pages to run the lazy rewrites
+        $_SERVER['REMOTE_USER'] = $in['user'];
+        $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
+        $INPUT = new \dokuwiki\Input\Input();
+        $USERINFO = $auth->getUserData($in['user']);
+        $all = [];
+        search($all, $conf['datadir'], 'search_allpages', []);
+        foreach ($all as $p) (new \dokuwiki\Search\Indexer())->addPage($p['id'], true);
+        $ok = plugin_load('helper', 'move_op')->movePage($in['src'], $in['dst']);
+        foreach ($in['read'] as $rid) rawWiki($rid);
+        $out = ['ok' => $ok, 'msg' => array_column($GLOBALS['MSG'] ?? [], 'msg')];
+        break;
     case 'conf':
         $out = $conf;
         break;
