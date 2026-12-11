@@ -1,5 +1,7 @@
 # kudowiki
 
+Website: [kudowiki.org](https://kudowiki.org/)
+
 A wiki server that runs directly on an existing DokuWiki installation's `conf/` and `data/` directories. There is no import step and no second copy of the content: kudowiki reads and writes the same pages, attic revisions, changelogs, metadata, media, locks, users and ACLs that DokuWiki uses, in the same formats. DokuWiki can keep running on the same data, before, during and after a switch, so moving back is always possible.
 
 ## What it does
@@ -71,8 +73,13 @@ Compatibility is tested against DokuWiki itself: `compat/dw.php` drives a stock 
 npm ci
 npm run build -- --watch   # client assets
 KUDO_ROOT=/path/to/dokuwiki npm start
-npm test                   # needs php-cli and a DokuWiki checkout, see test/support/corpus.ts
+npm run fixtures           # stock DokuWiki and plugins, pinned and checksummed, into .fixtures/
+npm test                   # needs php-cli
 ```
+
+The tests drive a stock DokuWiki through `compat/dw.php` (PHP 8.3 CLI). `npm run fixtures` downloads the DokuWiki release and the plugins kudowiki is compatible with at pinned versions and sets up a test installation with sample pages. Set `KUDO_FIXTURES` to use another fixture directory, for example one with a copy of a real wiki's `data/`.
+
+The website is in `site/`: `node site/build.mjs` builds it into `_site/`, and the Pages workflow publishes it.
 
 ## License
 
@@ -82,4 +89,5 @@ Bundled third-party files:
 
 - `public/lib/images/` (file icons, smileys, interwiki icons), `defaults/conf/` and `defaults/lang/`: from DokuWiki, GPL-2.0.
 - `defaults/captcha/`: from the DokuWiki captcha plugin. The audio samples are by Michael Klier, voice Christian Spellenberg, under Creative Commons Sampling Plus 1.0 ([defaults/captcha/audio/LICENSE](defaults/captcha/audio/LICENSE)); the SVG fonts Ostrich Sans and Goudy Bookletter 1911 are by The League of Moveable Type under the SIL Open Font License.
+- `test/samples/dokuwiki/`: wiki text from DokuWiki's parser tests, GPL-2.0.
 - `public/fonts/`: Atkinson Hyperlegible Next and Mono by the Braille Institute, SIL Open Font License 1.1 ([public/fonts/OFL.txt](public/fonts/OFL.txt)).

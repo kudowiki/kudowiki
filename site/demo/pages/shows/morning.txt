@@ -1,0 +1,10 @@
+====== Northside Morning ======
+
+Hosts: Mara Lindqvist and Tobi Okafor. Weekdays from 06:00.
+
+===== Running order =====
+
+  - 06:00 station ID, weather, traffic
+  - 06:15 local news headlines
+  - 07:30 guest interview
+  - 08:45 what's on this weekend

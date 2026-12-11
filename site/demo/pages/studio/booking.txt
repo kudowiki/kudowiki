@@ -1,0 +1,10 @@
+====== Booking the studio ======
+
+Studio B is free for production work outside live slots. Book at least a day ahead.
+
+^ Day       ^ Free slots        ^
+| Monday    | 10:00 to 16:00    |
+| Wednesday | 13:00 to 18:00    |
+| Saturday  | 09:00 to 12:00    |
+
+Write your name into the slot on this page and add a line to the summary when you save.

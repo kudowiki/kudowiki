@@ -1,0 +1,17 @@
+====== Northside Radio volunteer wiki ======
+
+Everything you need for a shift at Northside Community Radio, 97.4 FM. If something here is wrong, fix it: every page has an **Edit** button and a full history.
+
+===== Before your first shift =====
+
+  * Read [[volunteers:onboarding|Onboarding]] and sign the studio rules.
+  * Book a shadow shift with a host from the [[shows:schedule|schedule]].
+  * Learn the [[studio:checklist|studio checklist]] by heart.
+
+===== Shows =====
+
+The [[shows:schedule|weekly schedule]] lists every slot. Hosts keep their own show pages under ''shows:''.
+
+===== Help =====
+
+Studio phone: 030 555 0174. On-call engineer this week: [[volunteers:contacts#engineering|see contacts]].

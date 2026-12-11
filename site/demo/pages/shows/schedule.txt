@@ -1,0 +1,7 @@
+====== Weekly schedule ======
+
+^ Time          ^ Monday to Friday       ^ Saturday          ^ Sunday           ^
+| 06:00 - 09:00 | [[shows:morning|Northside Morning]] | Market Report     | Quiet Hours      |
+| 09:00 - 12:00 | Playlist               | Kids' Corner      | Church Bells     |
+| 18:00 - 20:00 | Local News             | Sports Round-up   | Local News       |
+| 22:00 - 02:00 | [[shows:night-shift|Night Shift]] | Night Shift       | Playlist         |

@@ -1,0 +1,32 @@
+====== Studio checklist ======
+
+Run through this list at the start of every shift. It takes five minutes and saves most on-air surprises.
+
+===== Before you go on air =====
+
+  - Switch the desk from **AUTO** to **LIVE** only after the station ID has played.
+  - Check both mic channels with a short count. The meter should peak around -12 dB.
+  - Put your phone on silent and outside the booth.
+  - Open the [[shows:schedule|schedule]] and note who takes over after you.
+
+===== Levels =====
+
+^ Source       ^ Fader ^ Target level ^ Notes                          ^
+| Mic 1 (host) | 1     | -12 dB       | Pop filter stays on            |
+| Mic 2 (guest)| 2     | -12 dB       | Mute when nobody uses it       |
+| Playout PC   | 5     | -14 dB       | Already loudness-normalized    |
+| Phone hybrid | 7     | -16 dB       | Ask callers to turn off radios |
+
+===== If something goes wrong =====
+
+Dead air for more than ten seconds triggers the emergency playlist. Let it run, then call the on-call engineer.
+
+<code>
+Silence detector: 10 s, falls back to playlist "safety-net"
+Engineer on call: see volunteers:contacts
+</code>
+
+===== After your shift =====
+
+  * Log your show in the logbook, including every track you played.
+  * Switch the desk back to **AUTO** and confirm the next show is cued.
