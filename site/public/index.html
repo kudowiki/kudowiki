@@ -29,7 +29,7 @@
     <a class="word" href="/">kudowiki</a>
     <nav aria-label="Project">
       <a href="#run">Run it</a>
-      <a href="https://github.com/starsong-consulting/kudowiki">GitHub</a>
+      <a href="https://github.com/kudowiki/kudowiki">GitHub</a>
     </nav>
   </div>
   <div class="wrap hero">
@@ -38,7 +38,7 @@
       <p class="lede">kudowiki is a wiki server that uses an existing DokuWiki installation's <code>conf/</code> and <code>data/</code> directories as its storage. It reads and writes pages, revisions, media, users and ACLs in DokuWiki's file formats, without an import step.</p>
       <p class="lede">You can run DokuWiki on the same files at the same time, and go back to it whenever you like.</p>
       <div class="actions">
-        <a class="button" href="https://github.com/starsong-consulting/kudowiki">Get the code on GitHub</a>
+        <a class="button" href="https://github.com/kudowiki/kudowiki">Get the code on GitHub</a>
         <a class="quiet" href="#run">Run it with Docker</a>
       </div>
     </div>
@@ -125,7 +125,7 @@ of every shift.
 <section class="wrap block run" id="run" aria-labelledby="run-h">
   <h2 id="run-h">Run it</h2>
   <p>Mount the DokuWiki directory that contains <code>conf/</code> and <code>data/</code>. The container runs as <code>www-data</code> (user ID 33), which owns the files in the common DokuWiki Docker images.</p>
-<pre class="cmd"><code>git clone https://github.com/starsong-consulting/kudowiki
+<pre class="cmd"><code>git clone https://github.com/kudowiki/kudowiki
 docker build -t kudowiki kudowiki
 docker run -p 8080:8080 -v /path/to/dokuwiki:/var/www/html kudowiki</code></pre>
   <p>To try it next to a running DokuWiki, serve it under a path such as <code>/kudo/</code> with <code>KUDO_BASE=/kudo/</code>. Edits made in either wiki appear in the other. The <code>deploy/</code> directory in the repository has Docker Compose files for this setup and for replacing a <code>dokuwiki</code> service.</p>
