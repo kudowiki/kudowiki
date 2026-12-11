@@ -2,7 +2,7 @@
   "name": "kudowiki",
   "version": "0.1.0",
   "private": true,
-  "description": "A modern wiki that runs on DokuWiki data in place",
+  "description": "A modern wiki server that works directly on an existing DokuWiki installation's files",
   "license": "GPL-2.0-only",
   "type": "module",
   "engines": {

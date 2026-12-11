@@ -128,7 +128,7 @@ of every shift.
 <pre class="cmd"><code>git clone https://github.com/kudowiki/kudowiki
 docker build -t kudowiki kudowiki
 docker run -p 8080:8080 -v /path/to/dokuwiki:/var/www/html kudowiki</code></pre>
-  <p>To try it next to a running DokuWiki, serve it under a path such as <code>/kudo/</code> with <code>KUDO_BASE=/kudo/</code>. Edits made in either wiki appear in the other. The <code>deploy/</code> directory in the repository has Docker Compose files for this setup and for replacing a <code>dokuwiki</code> service.</p>
+  <p>To try it next to a running DokuWiki, serve it under a path such as <code>/kudo/</code> with <code>KUDO_BASE=/kudo/</code>. Edits made in either wiki appear in the other.</p>
   <p>Without Docker, with Node.js 24: <code>npm ci &amp;&amp; npm run build &amp;&amp; KUDO_ROOT=/path/to/dokuwiki npm start</code>.</p>
 </section>
 
