@@ -30,6 +30,7 @@ import { accountDispatch, accountShell } from './account.ts';
 import { apiFor } from './api.ts';
 import type { Breadcrumb, DiffView, EditView, MediaItem, PageView, RecentRow, RevisionRow, Shell, TreeNode } from './views/types.ts';
 import { readPrefs } from './prefs.ts';
+import { formatDateTime } from './views/format.ts';
 
 const PUBLIC = resolve(import.meta.dirname, '../../public');
 const STATIC_TYPES: Record<string, string> = {
@@ -675,7 +676,7 @@ export class App {
       }
     }
     const text = (d: number) => (d && d !== curDate ? this.pages.raw(id, d) : d === curDate ? this.pages.raw(id) : '');
-    const label = (d: number) => (d ? new Date(d * 1000).toISOString().slice(0, 16).replace('T', ' ') + (d === curDate ? ' (current)' : '') : 'empty');
+    const label = (d: number) => (d ? formatDateTime(d) + (d === curDate ? ' (current)' : '') : 'empty');
     const view: DiffView = {
       left: { rev: l || null, label: label(l) },
       right: { rev: r === curDate ? null : r, label: label(r) },
