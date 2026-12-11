@@ -9,6 +9,7 @@ A wiki server that runs directly on an existing DokuWiki installation's `conf/` 
 - Editor: a WYSIWYG editor (ProseMirror) that round-trips DokuWiki markup losslessly. Syntax it has no visual form for, including plugin syntax, stays as an editable opaque block. A source mode is one click away.
 - Revisions with line and word diffs, recent changes, full-text search with suggestions, a namespace tree, media upload and media revisions. Images are resized and cropped on request with DokuWiki's fetch tokens, so image URLs rendered by either side work on both.
 - Auth: users from `conf/users.auth.php` (DokuWiki's password hashes are checked as they are, new hashes use the configured `passcrypt`), ACLs from `conf/acl.auth.php` with `%USER%` and `%GROUP%`. Registration, profile changes, account deletion and password resets work as in DokuWiki, including its mails and reset tokens.
+- Appearance: light and dark mode following the system or chosen per user, and a choice of band colors. Signed-in users' choices are stored under `data/meta/_kudowiki/`, a path DokuWiki page ids cannot reach; visitors' stay in the browser.
 - URLs: DokuWiki's scheme keeps working (`/ns/page`, `doku.php?id=`, `?do=...`, `/_media/...`, `lib/exe/fetch.php`, `/_export/raw/...`), so existing links and bookmarks stay valid.
 - Plugins, compatible with the DokuWiki plugins of the same name and their configuration:
   - gitbacked: commits every page and media change to the configured repository with the same author and message format, pushes asynchronously, pulls periodically.
@@ -50,7 +51,6 @@ Environment:
 | `KUDO_TRUST_PROXY` | `1` in the image | take the client IP from `X-Forwarded-For` |
 | `KUDO_SENDMAIL` | `/usr/sbin/sendmail` | MTA for account mails, called as `sendmail -t -i` like PHP's `mail()` |
 | `PORT` | `8080` | |
-| `KUDO_SENDMAIL` | `/usr/sbin/sendmail` | mail transport |
 
 Without Docker: Node 24, `npm ci && npm run build && KUDO_ROOT=/path/to/dokuwiki npm start`.
 
@@ -76,4 +76,10 @@ npm test                   # needs php-cli and a DokuWiki checkout, see test/sup
 
 ## License
 
-GPL-2.0-only, as DokuWiki, from which the parser, renderer and storage logic are ported.
+GPL-2.0-only (see [LICENSE](LICENSE)), as DokuWiki, from which the parser, renderer and storage logic are ported.
+
+Bundled third-party files:
+
+- `public/lib/images/` (file icons, smileys, interwiki icons), `defaults/conf/` and `defaults/lang/`: from DokuWiki, GPL-2.0.
+- `defaults/captcha/`: from the DokuWiki captcha plugin. The audio samples are by Michael Klier, voice Christian Spellenberg, under Creative Commons Sampling Plus 1.0 ([defaults/captcha/audio/LICENSE](defaults/captcha/audio/LICENSE)); the SVG fonts Ostrich Sans and Goudy Bookletter 1911 are by The League of Moveable Type under the SIL Open Font License.
+- `public/fonts/`: Atkinson Hyperlegible Next and Mono by the Braille Institute, SIL Open Font License 1.1 ([public/fonts/OFL.txt](public/fonts/OFL.txt)).
