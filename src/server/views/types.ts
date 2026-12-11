@@ -1,3 +1,5 @@
+import type { Prefs } from '../prefs.ts';
+
 // Data the server hands to the view layer. Views are pure functions returning HTML strings.
 
 export interface NavUser {
@@ -22,6 +24,7 @@ export interface Breadcrumb {
 export interface Shell {
   wikiTitle: string;
   logoUrl?: string | null; // the wiki's own logo from media (wiki:logo.svg etc.), as DokuWiki's template looks it up
+  prefs?: Prefs | null; // signed-in user's stored theme; otherwise the browser's localStorage applies
   baseUrl: string; // '' or '/subdir', no trailing slash
   pageId: string; // current id ('' on non-page screens)
   pageTitle: string; // used in <title>

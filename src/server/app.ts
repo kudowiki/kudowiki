@@ -29,6 +29,7 @@ import { serveRest } from './rest.ts';
 import { accountDispatch, accountShell } from './account.ts';
 import { apiFor } from './api.ts';
 import type { Breadcrumb, DiffView, EditView, MediaItem, PageView, RecentRow, RevisionRow, Shell, TreeNode } from './views/types.ts';
+import { readPrefs } from './prefs.ts';
 
 const PUBLIC = resolve(import.meta.dirname, '../../public');
 const STATIC_TYPES: Record<string, string> = {
@@ -275,6 +276,7 @@ export class App {
     return {
       wikiTitle: String(this.wiki.conf.title || 'Wiki'),
       logoUrl: this.logoUrl(),
+      prefs: req.who.user ? readPrefs(this.wiki.paths.metadir, req.who.user) : null,
       baseUrl: this.baseUrl,
       pageId: id,
       pageTitle,

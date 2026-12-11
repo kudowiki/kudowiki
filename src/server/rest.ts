@@ -22,6 +22,7 @@
 import { existsSync } from 'node:fs';
 import { readBody, HttpError, type App, type Req } from './app.ts';
 import { ApiError, ERROR_STATUS, apiFor, authenticateApi, callerFor, type Api, type Caller } from './api.ts';
+import { ACCENTS, readPrefs, THEMES, validPrefs, writePrefs } from './prefs.ts';
 
 const SUBS = new Set(['revisions', 'links', 'backlinks', 'move']);
 const UNSAFE = new Set(['POST', 'PUT', 'DELETE', 'PATCH']);
@@ -185,6 +186,16 @@ async function route(app: App, api: Api, c: Caller, req: Req, method: string, se
       const body = await readJson(req);
       const id = api.checkPage(c, body.id, 0, false);
       return send({ html: stripEdits(api.renderText(c, id, String(body.text ?? '')).html) });
+    }
+    case 'prefs': {
+      only('GET', 'PUT');
+      if (!c.who.user) throw new ApiError('forbidden', 'user', 'Preferences need a signed-in user');
+      const { metadir } = app.wiki.paths;
+      if (method === 'GET') return send(readPrefs(metadir, c.who.user));
+      const prefs = validPrefs(await readJson(req));
+      if (!prefs) throw new ApiError('badrequest', 'prefs', `theme must be one of ${THEMES.join(', ')}; accent one of ${ACCENTS.join(', ')}`);
+      writePrefs(app.wiki.io, metadir, c.who.user, prefs);
+      return send(prefs);
     }
     case 'me':
       only('GET');

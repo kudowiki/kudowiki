@@ -249,7 +249,7 @@
   overflow: hidden;
 }
 .auth-head { display: flex; align-items: center; gap: .875rem; margin-bottom: .375rem; }
-.auth-head .mark { height: 2.5rem; width: auto; max-width: 9rem; flex: none; object-fit: contain; }
+.auth-head .mark { filter: var(--mark-filter); height: 2.5rem; width: auto; max-width: 9rem; flex: none; object-fit: contain; }
 .auth-head h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
 .auth-head p { margin-top: .125rem; font-size: .875rem; color: var(--muted); }
 .auth-card > .auth-head:has(h1) {

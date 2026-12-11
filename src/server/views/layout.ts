@@ -1,10 +1,37 @@
 import { cls, esc, when } from './html.ts';
 import { icon, logoMark, type IconName } from './icons.ts';
 import type { Shell, TreeNode } from './types.ts';
+import { ACCENTS, THEMES, type Accent, type Theme } from '../prefs.ts';
 import { actionUrl, assetUrl, nsUrl, pageUrl } from './urls.ts';
 
+// Browser-stored theme for visitors and for users without saved account preferences, applied before paint.
 const THEME_SCRIPT =
-  "try{var t=localStorage.getItem('kudowiki-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}";
+  "try{var r=document.documentElement;if(!r.hasAttribute('data-prefs')){var t=localStorage.getItem('kudowiki-theme'),a=localStorage.getItem('kudowiki-accent');if(t==='dark'||t==='light')r.dataset.theme=t;if(/^(green|orange|teal|violet)$/.test(a||''))r.dataset.accent=a}}catch(e){}";
+
+const ACCENT_LABELS: Record<Accent, string> = { yellow: 'Yellow', green: 'Green', orange: 'Orange', teal: 'Teal', violet: 'Violet' };
+const THEME_LABELS: Record<Theme, string> = { system: 'System', light: 'Light', dark: 'Dark' };
+
+function prefAttrs(s: Shell): string {
+  if (!s.prefs) return '';
+  const { theme, accent } = s.prefs;
+  return ` data-prefs="user"${theme !== 'system' ? ` data-theme="${theme}"` : ''}${accent !== 'yellow' ? ` data-accent="${accent}"` : ''}`;
+}
+
+function themeMenu(s: Shell): string {
+  const p = s.prefs ?? { theme: 'system', accent: 'yellow' };
+  const modes = THEMES.map((t) => `<label class="mode"><input type="radio" name="theme" value="${t}"${t === p.theme ? ' checked' : ''}><span>${THEME_LABELS[t]}</span></label>`).join('');
+  const bands = ACCENTS.map((a) => `<label class="swatch swatch-${a}" title="${ACCENT_LABELS[a]}"><input type="radio" name="accent" value="${a}"${a === p.accent ? ' checked' : ''}><span class="visually-hidden">${ACCENT_LABELS[a]}</span></label>`).join('');
+  return `<details class="theme-menu">
+<summary class="icon-btn theme-toggle" aria-label="Appearance">${icon('moon', 'icon i-moon')}${icon('sun', 'icon i-sun')}</summary>
+<div class="menu theme-panel">
+<form data-theme-form>
+<fieldset><legend>Appearance</legend><div class="modes">${modes}</div></fieldset>
+<fieldset><legend>Band</legend><div class="swatches">${bands}</div></fieldset>
+<p class="theme-note">${s.user ? 'Saved to your account.' : 'Saved in this browser.'}</p>
+</form>
+</div>
+</details>`;
+}
 
 const MESSAGE_ICON: Record<Shell['messages'][number]['level'], IconName> = { info: 'info', success: 'check', error: 'alert' };
 
@@ -107,17 +134,17 @@ export function layout(s: Shell, body: string, opts: { scripts?: string[] } = {}
     `data-title="${esc(s.pageTitle)}"`,
     `data-action="${esc(s.action)}"`,
     canEdit ? 'data-can-edit' : '',
+    s.user ? `data-csrf="${esc(s.csrf)}"` : '',
   ].filter(Boolean);
 
   return `<!doctype html>
-<html lang="en" data-base="${esc(base)}">
+<html lang="en" data-base="${esc(base)}"${prefAttrs(s)}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1d1840" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#19152f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff200">
 <script>${THEME_SCRIPT}</script>
 <link rel="preload" href="${base}/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assetUrl(base, 'app.css')}">
@@ -132,7 +159,7 @@ ${speculationRules(base)}
 <a class="brand" href="${base}/">${logoMark(s.logoUrl)}<span class="brand-name">${esc(s.wikiTitle)}</span></a>
 <a class="search-trigger" href="${actionUrl(base, 'search')}" data-palette-open>${icon('search')}<span class="search-label">Search</span><kbd class="search-kbd">/</kbd></a>
 <div class="topbar-end">
-<button type="button" class="icon-btn theme-toggle" aria-label="Switch to dark theme" data-theme-toggle>${icon('moon', 'icon i-moon')}${icon('sun', 'icon i-sun')}</button>
+${themeMenu(s)}
 ${userArea(s)}
 </div>
 </header>

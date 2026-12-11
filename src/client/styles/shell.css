@@ -29,7 +29,7 @@
   letter-spacing: -.02em;
   text-decoration: none;
 }
-.brand .mark { height: 1.875rem; width: auto; max-width: 9rem; flex: none; object-fit: contain; }
+.brand .mark { filter: var(--mark-filter); height: 1.875rem; width: auto; max-width: 9rem; flex: none; object-fit: contain; }
 .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand:hover .brand-name { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--signal); text-underline-offset: .25em; }
 
@@ -49,7 +49,7 @@
   border-radius: 9px;
   transition: border-color .12s, background-color .12s, color .12s;
 }
-.search-trigger:hover { color: var(--night-ink); background: var(--night-hover); border-color: rgb(255 255 255 / .22); }
+.search-trigger:hover { color: var(--night-ink); background: var(--night-hover); border-color: color-mix(in srgb, var(--night-ink) 22%, transparent); }
 .search-trigger .icon { width: 1rem; height: 1rem; }
 .search-label { flex: 1; }
 .search-kbd { color: var(--night-ink); background: transparent; border-color: var(--night-line); border-bottom-width: 1px; }
@@ -78,11 +78,11 @@
   flex: none;
   font-size: .8125rem;
   font-weight: 800;
-  color: #241a00;
+  color: var(--on-signal);
   background: var(--signal);
   border-radius: 50%;
 }
-.topbar .user-menu[open] .avatar, .topbar .avatar-btn:hover .avatar { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px rgb(255 255 255 / .35); }
+.topbar .user-menu[open] .avatar, .topbar .avatar-btn:hover .avatar { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px color-mix(in srgb, var(--night-ink) 35%, transparent); }
 .menu {
   position: absolute;
   top: calc(100% + .5rem);
@@ -102,6 +102,31 @@
 .menu-item { display: flex; align-items: center; gap: .625rem; padding: .5rem .625rem; font-size: .875rem; color: var(--ink); text-decoration: none; border-radius: var(--r); }
 .menu-item:hover { background: var(--hover); }
 .menu-item .icon { color: var(--muted); }
+
+.theme-menu { position: relative; }
+.theme-menu > summary { list-style: none; cursor: pointer; }
+.theme-menu > summary::-webkit-details-marker { display: none; }
+.theme-panel { min-width: 16.5rem; padding: .75rem; }
+.theme-panel fieldset { border: 0; margin: 0; padding: 0; }
+.theme-panel fieldset + fieldset { margin-top: .875rem; }
+.theme-panel legend { margin-bottom: .5rem; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; background: var(--sunken); border: 1px solid var(--line); border-radius: var(--r); }
+.mode { position: relative; }
+.mode input, .swatch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.mode span { display: block; padding: .375rem .5rem; font-size: .8125rem; font-weight: 600; text-align: center; color: var(--ink-2); border-radius: calc(var(--r) - 3px); }
+.mode input:checked + span { color: var(--ink-strong); background: var(--raised); box-shadow: var(--shadow-press); }
+.mode input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.swatches { display: flex; gap: .5rem; }
+.swatch { position: relative; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--sw-band); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+.swatch::after { content: ''; position: absolute; inset: .7rem; border-radius: 50%; background: var(--sw-dot); }
+.swatch:has(input:checked) { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px var(--ink-strong); }
+.swatch:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.swatch-yellow { --sw-band: #fff200; --sw-dot: #111111; }
+.swatch-green { --sw-band: #031202; --sw-dot: #75b54b; }
+.swatch-orange { --sw-band: #17181b; --sw-dot: #ff7a2f; }
+.swatch-teal { --sw-band: #0b1f22; --sw-dot: #19c2b1; }
+.swatch-violet { --sw-band: #1d1840; --sw-dot: #f7b52c; }
+.theme-note { margin-top: .875rem; font-size: .75rem; color: var(--muted); }
 
 /* Frame */
 .frame { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: calc(100dvh - var(--topbar)); }

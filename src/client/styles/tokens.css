@@ -4,38 +4,41 @@
   --font: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'Cascadia Code', SFMono-Regular, Consolas, 'Liberation Mono', monospace;
 
-  /* Night: the top bar band and other brand surfaces, the same family in both themes. */
-  --night: light-dark(#1d1840, #19152f);
-  --night-2: light-dark(#2a2458, #241f40);
-  --night-ink: #f3f1ff;
-  --night-muted: light-dark(#b9b3dc, #a29db8);
-  --night-line: light-dark(rgb(255 255 255 / .14), rgb(255 255 255 / .09));
-  --night-field: light-dark(rgb(255 255 255 / .09), rgb(255 255 255 / .05));
-  --night-hover: light-dark(rgb(255 255 255 / .12), rgb(255 255 255 / .08));
-  /* Signal: the second dot of the colon, a tally light. Only on night surfaces and highlights. */
-  --signal: light-dark(#f7b52c, #ffc64d);
-  --brand-tile: light-dark(#5a45d8, #5a45d8);
+  /* Night: the top bar band and other brand surfaces. The accent presets below replace it. */
+  --night: #fff200;
+  --night-2: #f0e200;
+  --night-ink: #111111;
+  --night-muted: #4a4600;
+  --night-line: rgb(0 0 0 / .16);
+  --night-field: rgb(0 0 0 / .07);
+  --night-hover: rgb(0 0 0 / .09);
+  /* Signal: highlights on night surfaces (avatar, focus ring, footnote target). */
+  --signal: #111111;
+  --on-signal: #fff200;
+  --brand-tile: #111111;
+  /* The wiki logo is drawn for dark bands; light bands invert it. */
+  --mark-filter: invert(1);
 
-  --ink: light-dark(#1b1a24, #dbd8e6);
-  --ink-strong: light-dark(#100f18, #f7f5ff);
-  --ink-2: light-dark(#3e3c4c, #bbb7ca);
-  --muted: light-dark(#625f72, #918da3);
-  --faint: light-dark(#8e8b9d, #65627a);
+  --ink: light-dark(#1a1b1e, #dcdde0);
+  --ink-strong: light-dark(#0e0f11, #f6f6f7);
+  --ink-2: light-dark(#3d3f45, #babdc3);
+  --muted: light-dark(#5f626a, #8f939b);
+  --faint: light-dark(#8b8e96, #63666e);
 
-  --paper: light-dark(#ffffff, #14121d);
-  --rail: light-dark(#f6f5fa, #0f0d17);
-  --sunken: light-dark(#f2f1f7, #0d0c13);
-  --raised: light-dark(#ffffff, #1c1a27);
-  --hover: light-dark(#ecebf3, #221f2f);
-  --press: light-dark(#ffffff, #2b2839);
-  --line: light-dark(#e3e1ec, #272535);
-  --line-strong: light-dark(#cbc8d8, #3a3749);
+  --paper: light-dark(#ffffff, #131416);
+  --rail: light-dark(#f6f6f4, #0e0f10);
+  --sunken: light-dark(#f1f1ef, #0c0c0d);
+  --raised: light-dark(#ffffff, #1b1c1f);
+  --hover: light-dark(#ececea, #222327);
+  --press: light-dark(#ffffff, #2a2b2f);
+  --line: light-dark(#e3e3e0, #26272b);
+  --line-strong: light-dark(#cacac6, #393a3f);
 
-  --accent: light-dark(#4c39c6, #ab9eff);
-  --accent-ink: light-dark(#3a29a8, #c6bdff);
-  --accent-tint: light-dark(#efecfd, #231e44);
-  --accent-line: light-dark(#c5bdf3, #463d86);
-  --on-accent: light-dark(#ffffff, #14112c);
+  --accent: light-dark(#111111, #fff200);
+  --accent-ink: light-dark(#000000, #fff46b);
+  --accent-tint: light-dark(#fffbb8, #2a2800);
+  --accent-line: light-dark(#e6dc4d, #5c5700);
+  --on-accent: light-dark(#fff200, #111111);
   --missing: light-dark(#b0441b, #f2a07a);
 
   --add-bg: light-dark(#eaf6ed, #102419);
@@ -56,9 +59,9 @@
   --err-ink: light-dark(#b42318, #f49f98);
 
   --mark: light-dark(#ffe49a, #5a4410);
-  --scrim: light-dark(rgb(20 16 44 / .38), rgb(0 0 0 / .6));
-  --shadow-a: light-dark(rgb(24 18 60 / .16), rgb(0 0 0 / .6));
-  --shadow-b: light-dark(rgb(24 18 60 / .07), rgb(0 0 0 / .32));
+  --scrim: light-dark(rgb(16 17 20 / .38), rgb(0 0 0 / .6));
+  --shadow-a: light-dark(rgb(16 17 20 / .16), rgb(0 0 0 / .6));
+  --shadow-b: light-dark(rgb(16 17 20 / .07), rgb(0 0 0 / .32));
   --shadow-pop: 0 18px 44px var(--shadow-a), 0 2px 6px var(--shadow-b);
   --shadow-press: 0 1px 2px var(--shadow-b), 0 0 0 1px var(--shadow-b);
 
@@ -76,3 +79,38 @@
 
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
+
+/* Accent presets, chosen per user. Dark bands share the light-on-dark band ink. */
+:root[data-accent='green'], :root[data-accent='orange'], :root[data-accent='teal'], :root[data-accent='violet'] {
+  --night-ink: #f4f4f2;
+  --night-line: rgb(255 255 255 / .12);
+  --night-field: rgb(255 255 255 / .08);
+  --night-hover: rgb(255 255 255 / .11);
+  --on-signal: #111111;
+  --mark-filter: none;
+  --on-accent: light-dark(#ffffff, #111111);
+}
+:root[data-accent='green'] {
+  --night: #031202; --night-2: #0c2409; --night-muted: #a9c79a;
+  --signal: #75b54b; --brand-tile: #3f7d1e;
+  --accent: light-dark(#2f6f12, #8fcb65); --accent-ink: light-dark(#245a0c, #a9dc85);
+  --accent-tint: light-dark(#e8f3df, #15260f); --accent-line: light-dark(#b9d9a3, #2e5420);
+}
+:root[data-accent='orange'] {
+  --night: #17181b; --night-2: #24262a; --night-muted: #b4b6bb;
+  --signal: #ff7a2f; --brand-tile: #d4541a;
+  --accent: light-dark(#c2410c, #ff9a5c); --accent-ink: light-dark(#9a3412, #ffb487);
+  --accent-tint: light-dark(#fff1e8, #2a1a10); --accent-line: light-dark(#f8c5a3, #6b3417);
+}
+:root[data-accent='teal'] {
+  --night: #0b1f22; --night-2: #13302f; --night-muted: #9fc4c1;
+  --signal: #19c2b1; --brand-tile: #0f8a7e;
+  --accent: light-dark(#0b7a70, #45d3c3); --accent-ink: light-dark(#09625a, #7de2d5);
+  --accent-tint: light-dark(#e3f5f2, #0f2826); --accent-line: light-dark(#a6dcd5, #1f5550);
+}
+:root[data-accent='violet'] {
+  --night: light-dark(#1d1840, #19152f); --night-2: light-dark(#2a2458, #241f40); --night-muted: light-dark(#b9b3dc, #a29db8);
+  --signal: light-dark(#f7b52c, #ffc64d); --brand-tile: #5a45d8;
+  --accent: light-dark(#4c39c6, #ab9eff); --accent-ink: light-dark(#3a29a8, #c6bdff);
+  --accent-tint: light-dark(#efecfd, #231e44); --accent-line: light-dark(#c5bdf3, #463d86);
+}

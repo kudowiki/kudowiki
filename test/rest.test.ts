@@ -170,6 +170,18 @@ test('helper endpoints', async () => {
   assert.equal((await api('/nope')).status, 404);
 });
 
+test('display preferences are stored per user and rendered into the page', async () => {
+  assert.equal((await api('/prefs', { user: 'bob' })).json, null);
+  assert.equal((await put('/prefs', { theme: 'dark', accent: 'pink' })).status, 400);
+  assert.deepEqual((await put('/prefs', { theme: 'dark', accent: 'teal' })).json, { theme: 'dark', accent: 'teal' });
+  assert.deepEqual((await api('/prefs', { user: 'bob' })).json, { theme: 'dark', accent: 'teal' });
+  assert.equal((await put('/prefs', { theme: 'dark', accent: 'teal' }, '')).status, 401);
+  const login = await fetch(w.url + '/lib/exe/jsonrpc.php', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'core.login', params: ['bob', PASSWORDS.bob] }) });
+  const cookie = login.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+  const html = await (await fetch(w.url + '/rest/one', { headers: { cookie } })).text();
+  assert.match(html, /<html [^>]*data-prefs="user" data-theme="dark" data-accent="teal">/);
+});
+
 test('$plugins[jsonrpc] = 0 and $conf[remote] = 0 switch the JSON-RPC endpoint off', async () => {
   const off = await makeWiki({ plugins: "$plugins['jsonrpc'] = 0;" });
   const noRemote = await makeWiki({ conf: { remote: '0' } });

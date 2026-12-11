@@ -50,40 +50,44 @@ function editable(el: EventTarget | null): boolean {
   return el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 }
 
-/* Theme */
+/* Theme: mode (system, light, dark) and band accent. Stored in the browser, and in the account when signed in. */
 function initTheme(): void {
   const root = document.documentElement;
-  const dark = window.matchMedia('(prefers-color-scheme: dark)');
-  const button = $('[data-theme-toggle]');
-  const metas = $$<HTMLMetaElement>('meta[name="theme-color"]');
-  const original = metas.map((m) => m.content);
+  const form = $<HTMLFormElement>('[data-theme-form]');
+  const meta = $<HTMLMetaElement>('meta[name="theme-color"]');
+  const csrf = body.dataset.csrf;
 
-  const effective = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (dark.matches ? 'dark' : 'light');
-  const sync = () => {
-    const theme = effective();
-    button?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    if (root.dataset.theme) {
-      const bg = getComputedStyle($('.topbar') ?? body).backgroundColor;
-      metas.forEach((m) => (m.content = bg));
-    } else {
-      metas.forEach((m, i) => (m.content = original[i]));
-    }
+  const syncMeta = () => {
+    if (meta) meta.content = getComputedStyle($('.topbar') ?? body).backgroundColor;
   };
+  const current = () => ({ theme: root.dataset.theme ?? 'system', accent: root.dataset.accent ?? 'yellow' });
 
-  button?.addEventListener('click', () => {
-    const next = effective() === 'dark' ? 'light' : 'dark';
-    const system = dark.matches ? 'dark' : 'light';
-    if (next === system) {
-      delete root.dataset.theme;
-      store('kudowiki-theme', null);
-    } else {
-      root.dataset.theme = next;
-      store('kudowiki-theme', next);
-    }
-    sync();
-  });
-  dark.addEventListener('change', sync);
-  sync();
+  if (form) {
+    const { theme, accent } = current();
+    for (const input of $$<HTMLInputElement>('input', form)) input.checked = input.value === (input.name === 'theme' ? theme : accent);
+    form.addEventListener('change', () => {
+      const data = new FormData(form);
+      const theme = String(data.get('theme') ?? 'system');
+      const accent = String(data.get('accent') ?? 'yellow');
+      if (theme === 'system') delete root.dataset.theme;
+      else root.dataset.theme = theme;
+      if (accent === 'yellow') delete root.dataset.accent;
+      else root.dataset.accent = accent;
+      store('kudowiki-theme', theme === 'system' ? null : theme);
+      store('kudowiki-accent', accent === 'yellow' ? null : accent);
+      syncMeta();
+      if (csrf) {
+        void fetch(`${base}/api/prefs`, {
+          method: 'PUT',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+          body: JSON.stringify({ theme, accent }),
+        }).then((r) => r.ok && root.setAttribute('data-prefs', 'user'));
+      }
+    });
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncMeta);
+  syncMeta();
 }
 
 /* Drawer */
@@ -545,13 +549,13 @@ function initMisc(): void {
         }, 1500);
       });
     }
-    for (const d of $$<HTMLDetailsElement>('details.user-menu[open], details.upload[open]')) {
+    for (const d of $$<HTMLDetailsElement>('details.user-menu[open], details.theme-menu[open], details.upload[open]')) {
       if (!d.contains(target)) d.open = false;
     }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    for (const d of $$<HTMLDetailsElement>('details.user-menu[open], details.upload[open]')) {
+    for (const d of $$<HTMLDetailsElement>('details.user-menu[open], details.theme-menu[open], details.upload[open]')) {
       d.open = false;
       d.querySelector('summary')?.focus();
     }
