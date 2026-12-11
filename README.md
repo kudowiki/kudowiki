@@ -36,7 +36,7 @@ docker run -p 8080:8080 -v /path/to/dokuwiki:/var/www/html kudowiki
 
 `/path/to/dokuwiki` is the DokuWiki directory containing `conf/` and `data/`. The container runs as `www-data` (uid 33), the owner of DokuWiki's files in the official images. [deploy/docker-compose.yml](deploy/docker-compose.yml) is a drop-in replacement for a `dokuwiki` compose service behind Traefik.
 
-To try kudowiki next to a running DokuWiki on the same data, [deploy/docker-compose.kudowiki.yml](deploy/docker-compose.kudowiki.yml) adds it as a second service at `/kudo/` on the same host, without changing the main compose file; [deploy/stage.sh](deploy/stage.sh) copies the committed tree to the host and builds the image there. Both wikis then read and write the same pages, so edits in either show up in the other, including gitbacked commits (kudowiki waits for DokuWiki's `index.lock`).
+To try kudowiki next to a running DokuWiki on the same data, [deploy/docker-compose.kudowiki.yml](deploy/docker-compose.kudowiki.yml) adds it as a second service at `/kudo/` on the same host, without changing the main compose file; [deploy/stage.sh](deploy/stage.sh) builds the committed tree locally, loads the image on the host and starts the service. Both wikis then read and write the same pages, so edits in either show up in the other, including gitbacked commits (kudowiki waits for DokuWiki's `index.lock`).
 
 Registration and password mails go through `sendmail` (`KUDO_SENDMAIL`, default `/usr/sbin/sendmail`). The image ships msmtp for that; mount its configuration at `/etc/msmtprc`.
 
