@@ -24,7 +24,10 @@ test('link rewrites match the move plugin on every fixture page', () => {
     jobs.push({ id, origin: id, pages, media, text });
     jobs.push({ id: 'moved:deeper:' + id.split(':').pop(), origin: id, pages: [[id, 'moved:deeper:' + id.split(':').pop()], ...pages], media, text });
   }
-  const ref = dw('rewrite', jobs);
+  // a scratch install, so the plugin's metadata writes stay out of the shared fixture
+  const s = makeScratch();
+  const ref = dw('rewrite', jobs, s.root);
+  s.cleanup();
   let changed = 0;
   jobs.forEach((j, i) => {
     const mine = rewriteLinks(j.text, { id: j.id, origID: j.origin, pageMoves: j.pages, mediaMoves: j.media, conf, idConf, exists: () => false }, config);
