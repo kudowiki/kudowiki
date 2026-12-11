@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIXTURES } from './support/corpus.ts';
+import { FIXTURES, WIKI } from './support/corpus.ts';
 import { localPhpHeader, parsePhpAssignments, writeLocalPhp } from '../src/php/config.ts';
 
 function php(code: string, input = ''): string {
@@ -20,7 +20,7 @@ function phpEval(items: { source: string; variable: string }[]): any[] {
 
 const asObject = (v: any) => (Array.isArray(v) ? { ...v } : v);
 
-const C3 = join(FIXTURES, 'c3lingo/conf');
+const C3 = join(WIKI, 'conf');
 const DW = join(FIXTURES, 'dw-dl/dokuwiki-2026-07-14d');
 const haveFixtures = existsSync(C3) && existsSync(DW);
 

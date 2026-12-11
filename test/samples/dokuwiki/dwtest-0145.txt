@@ -1,0 +1,1 @@
+Foo [[foo:bar|one]] and [[bar:foo|two]] Bar

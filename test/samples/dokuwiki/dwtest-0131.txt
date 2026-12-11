@@ -1,0 +1,1 @@
+Foo /home/subdir/www/ ftp.something.de/somedir/ Bar

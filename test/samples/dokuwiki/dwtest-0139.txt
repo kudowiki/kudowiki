@@ -1,0 +1,1 @@
+Foo [[wiki:syntax#internal|Syntax]] Bar

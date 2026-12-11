@@ -1,0 +1,1 @@
+Foo [[x:1:y:foo_bar:z|{{img.gif?10x20nocache|Some Image}}]] Bar

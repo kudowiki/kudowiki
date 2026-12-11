@@ -1,0 +1,13 @@
+====== Mumble setup ======
+
+===== Client =====
+
+Install the client and connect:
+
+<code bash>
+mumble mumble://interpreter@mumble.example.org/booth
+</code>
+
+The icon {{team:mumble-allowed-to-speak.png|allowed to speak}} shows when you are live.
+
+Back to the [[..:team:welcome|welcome page]] or [[:start]].

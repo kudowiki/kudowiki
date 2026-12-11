@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIXTURES } from './support/corpus.ts';
+import { WIKI } from './support/corpus.ts';
 import {
   PhpArray, PhpFloat, formatPhpFloat, fromPlain, phpSerialize, phpSerializeBytes, phpUnserialize, toPlain,
   type PhpValue,
@@ -139,7 +139,7 @@ test('PHP reads TS-serialized random data and re-serializes it identically', () 
   assert.deepEqual(theirs, ours);
 });
 
-const metaDirs = ['c3lingo/data/meta', 'c3lingo/data/media_meta'].map((d) => join(FIXTURES, d)).filter(existsSync);
+const metaDirs = ['data/meta', 'data/media_meta'].map((d) => join(WIKI, d)).filter(existsSync);
 
 test('fixture metadata files round-trip byte-identically and match PHP structure', { skip: metaDirs.length === 0 }, () => {
   const files = metaDirs.flatMap((d) => readdirSync(d, { recursive: true, encoding: 'utf8' })

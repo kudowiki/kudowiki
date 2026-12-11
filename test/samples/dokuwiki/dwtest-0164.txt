@@ -1,0 +1,1 @@
+Foo {{http://www.google.com/img.gif?50x100nocache}} Bar

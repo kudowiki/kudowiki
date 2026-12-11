@@ -1,0 +1,13 @@
+====== Welcome to the team ======
+
+===== First steps =====
+
+  - Say hello in the chat.
+  - Read the [[.:40c3:start|event overview]] and the [[..:start|front page]].
+  - Set up audio: [[tech:mumble_setup]].
+
+When you may speak, Mumble shows this icon: {{:team:mumble-allowed-to-speak.png}}
+
+> Interpreting is a team sport.
+
+See also [[.:40c3:shifts]] and [[~:start]].

@@ -12,7 +12,8 @@
     "start": "node src/server/main.ts",
     "build": "node scripts/build.ts",
     "test": "node --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "fixtures": "bash scripts/fixtures.sh"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

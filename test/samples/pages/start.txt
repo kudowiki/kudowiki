@@ -1,0 +1,12 @@
+====== Interpreting team wiki ======
+
+Welcome! This wiki collects everything the volunteer interpreters need.
+
+  * New here? Read [[team:welcome|the welcome page]] first.
+  * The next event is [[40c3]], see also the [[team:40c3:start|team overview]].
+  * Audio setup: [[tech:mumble_setup]]
+  * Questions: [[.:faq#booth etiquette|FAQ]]
+
+{{saal-1-1.jpeg?300|The big hall from the booth}}
+
+<nspages team -subns -exclude:welcome>

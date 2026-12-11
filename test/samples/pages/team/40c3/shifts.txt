@@ -1,0 +1,10 @@
+====== Shifts ======
+
+^ Day ^ Saal 1 ^ Saal 2 ^
+| 1   | ann, bob | carol |
+| 2   | :::      | dave  |
+
+===== Swaps =====
+
+Ask in the [[start|team page]] chat or check [[:faq]].
+Audio problems: [[:tech:mumble_setup]].

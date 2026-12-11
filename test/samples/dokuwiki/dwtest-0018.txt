@@ -1,0 +1,1 @@
+Foo <file2>Test</file2> Bar

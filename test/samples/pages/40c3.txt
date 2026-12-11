@@ -1,0 +1,10 @@
+====== 40c3 ======
+
+Back to the [[start]] page. Shift planning happens on the [[:team:40c3:start|team page]].
+
+^ Room   ^ Booth          ^ Languages ^
+| Saal 1 | {{:saal-1-1.jpeg?50}} | de, en, fr |
+| Saal 2 | //tbd//        | de, en    |
+
+If you are new, start with [[team:welcome#first steps]] and the [[tech:mumble_setup#client|Mumble client setup]].
+Older events are linked from [[archive:start]].

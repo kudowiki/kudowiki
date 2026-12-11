@@ -1,0 +1,15 @@
+====== FAQ ======
+~~NOTOC~~
+
+===== Booth etiquette =====
+
+  - Mute when you cough((Seriously, every time.)).
+  - Swap every 20 minutes.
+    - Agree on a hand sign with your partner first.
+  - Leave the booth clean.
+
+===== Links that should not move =====
+
+Literal text: <nowiki>[[40c3]]</nowiki> and %%[[team:welcome]]%% stay as they are.
+
+See [[team:welcome]] and [[wp>Simultaneous interpretation]].

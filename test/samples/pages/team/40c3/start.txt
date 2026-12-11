@@ -1,0 +1,11 @@
+====== Team page 40c3 ======
+
+Back to [[..:welcome]] or the public event page [[:40c3]].
+
+  * [[shifts|Shift plan]]
+  * [[.:shifts#swaps]]
+  * [[..:..:tech:mumble_setup|Mumble]]
+
+{{..:mumble-allowed-to-speak.png?32}} means you are live.
+
+<nspages .>

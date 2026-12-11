@@ -14,7 +14,7 @@ const idConf = { sepchar: '_', useslash: true, deaccent: 1, fnencode: 'url' };
 const conf = { start: 'start' };
 
 test('link rewrites match the move plugin on every fixture page', () => {
-  const corpus = [...loadCorpus({})].filter(([n]) => n.includes('c3lingo'));
+  const corpus = [...loadCorpus({})].filter(([n]) => !n.startsWith('samples/'));
   const config = syntaxConfig();
   const pages: [string, string][] = [['40c3', 'events:40c3'], ['team:welcome', 'welcome'], ['tech:mumble_setup', 'team:tech:mumble'], ['start', 'home:start'], ['team:40c3:start', 'team:40c3:overview']];
   const media: [string, string][] = [['saal-1-1.jpeg', 'cch:saal-1-1.jpeg'], ['team:mumble-allowed-to-speak.png', 'tech:mumble-ok.png']];

@@ -1,0 +1,8 @@
+  - x 
+  * y 
+F  oo
+  x  
+    y  
+  -X
+  *Y
+Bar

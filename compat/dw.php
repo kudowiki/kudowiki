@@ -128,6 +128,12 @@ switch ($cmd) {
     case 'conf':
         $out = $conf;
         break;
+    case 'saveconf':
+        // stdin: {user} -> rewrites conf/local.php through the config manager as that user
+        $_SERVER['REMOTE_USER'] = $in['user'];
+        (new \dokuwiki\plugin\config\core\Configuration())->save();
+        $out = true;
+        break;
     case 'rpc':
         // stdin: {index?: bool, requests: [{body, path?, method?, ctype?, session?, user? | headers?}]}
         // Each request goes through JsonRpcServer::serve() like lib/exe/jsonrpc.php. With 'user' the
