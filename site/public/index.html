@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kudowiki: a new wiki on your DokuWiki's files</title>
-<meta name="description" content="kudowiki runs directly on an existing DokuWiki's conf and data directories. No import, no second copy, and DokuWiki keeps working on the same files.">
+<meta name="description" content="kudowiki is a wiki server that works directly on an existing DokuWiki installation's files. DokuWiki can keep running on the same data.">
 <meta name="theme-color" content="#fff200">
 <link rel="canonical" href="https://kudowiki.org/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kudowiki.org/">
 <meta property="og:title" content="kudowiki">
-<meta property="og:description" content="A new wiki on your DokuWiki's files. No import, no second copy, and DokuWiki keeps working on the same data.">
+<meta property="og:description" content="A wiki server that works directly on an existing DokuWiki installation's files. DokuWiki can keep running on the same data.">
 <meta property="og:image" content="https://kudowiki.org/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,8 +35,8 @@
   <div class="wrap hero">
     <div class="hero-text">
       <h1>A new wiki on your DokuWiki's files.</h1>
-      <p class="lede">kudowiki runs directly on an existing DokuWiki's <code>conf/</code> and <code>data/</code> directories. There is no import step and no second copy: it reads and writes the same pages, revisions, media, users and ACLs, in the same formats.</p>
-      <p class="lede">DokuWiki can keep running on the same files, so you can switch back at any time.</p>
+      <p class="lede">kudowiki is a wiki server that uses an existing DokuWiki installation's <code>conf/</code> and <code>data/</code> directories as its storage. It reads and writes pages, revisions, media, users and ACLs in DokuWiki's file formats, without an import step.</p>
+      <p class="lede">You can run DokuWiki on the same files at the same time, and go back to it whenever you like.</p>
       <div class="actions">
         <a class="button" href="https://github.com/starsong-consulting/kudowiki">Get the code on GitHub</a>
         <a class="quiet" href="#run">Run it with Docker</a>
@@ -74,73 +74,73 @@ of every shift.
 
 <section class="wrap block files" aria-labelledby="files-h">
   <div class="intro">
-    <h2 id="files-h">It works on the directory you already have</h2>
-    <p>Point kudowiki at a DokuWiki installation and it serves the wiki from there. Every file it touches is one DokuWiki also reads, written the way DokuWiki writes it.</p>
+    <h2 id="files-h">Files kudowiki reads and writes</h2>
+    <p>Point kudowiki at a DokuWiki installation directory. It keeps these files in DokuWiki's formats, so DokuWiki can read everything kudowiki writes.</p>
   </div>
   <dl class="tree">
     <div class="dir"><dt>conf/</dt><dd></dd></div>
     <div><dt>local.php</dt><dd>Settings and plugin switches, including <code>datadir</code> and <code>mediadir</code>.</dd></div>
-    <div><dt>users.auth.php</dt><dd>Logins. DokuWiki's password hashes are checked as they are; new ones use the configured <code>passcrypt</code>.</dd></div>
+    <div><dt>users.auth.php</dt><dd>Logins. Existing DokuWiki password hashes work. New passwords are hashed with the configured <code>passcrypt</code>.</dd></div>
     <div><dt>acl.auth.php</dt><dd>Permissions, with <code>%USER%</code> and <code>%GROUP%</code>.</dd></div>
     <div class="dir"><dt>data/</dt><dd></dd></div>
     <div><dt>pages/</dt><dd>Page text, rendered by a port of DokuWiki's parser and XHTML renderer.</dd></div>
-    <div><dt>attic/</dt><dd>Old revisions. Every save writes the attic file DokuWiki would write.</dd></div>
-    <div><dt>meta/</dt><dd>Changelogs and page metadata. Edits made behind the wiki's back are recorded as external edits.</dd></div>
-    <div><dt>media/</dt><dd>Files and their revisions. Images are resized with DokuWiki's fetch tokens, so image links from either side work on both.</dd></div>
-    <div><dt>locks/</dt><dd>Edit locks. Someone editing in DokuWiki locks the page in kudowiki too.</dd></div>
+    <div><dt>attic/</dt><dd>Old revisions, one file per save.</dd></div>
+    <div><dt>meta/</dt><dd>Changelogs and page metadata. A page file changed outside the wiki is logged as an external edit.</dd></div>
+    <div><dt>media/</dt><dd>Uploaded files and their old versions. Resized image URLs carry DokuWiki's fetch tokens and work in both wikis.</dd></div>
+    <div><dt>locks/</dt><dd>Edit locks. A page being edited in DokuWiki is locked in kudowiki, and the other way round.</dd></div>
   </dl>
 </section>
 
 <section class="wrap block feature" aria-labelledby="edit-h">
   <div class="intro">
-    <h2 id="edit-h">Visual editing that keeps your markup</h2>
-    <p>The editor shows headings, lists, tables and links as they will look, and saves DokuWiki markup that matches what you started with. Syntax it has no visual form for, plugin syntax included, stays an editable block. Source mode is one click away.</p>
-    <p>Every change shows up in the history with line and word diffs, and can be reverted.</p>
+    <h2 id="edit-h">A visual editor for DokuWiki markup</h2>
+    <p>The editor shows headings, lists, tables and links as formatted text. Saving writes DokuWiki markup, and the parts you did not change stay as they were. Syntax the editor cannot display, such as plugin syntax, appears as an editable block of markup. You can switch to the plain-text source at any time.</p>
+    <p>The page history shows each revision with line and word diffs, and any revision can be restored.</p>
   </div>
   <img class="shot" src="/shots/editor-dark.webp" width="1440" height="900" loading="lazy" alt="The visual editor in dark mode, editing the Studio checklist with a formatting toolbar and a table.">
 </section>
 
 <section class="wrap block split" aria-labelledby="ui-h">
   <div class="intro">
-    <h2 id="ui-h">Fast pages on any screen</h2>
-    <p>Pages are rendered on the server and work without JavaScript. Search suggests pages as you type, the namespace tree loads as you open it, and the layout fits a phone.</p>
-    <p>Readers pick light or dark mode and a band color. Signed-in users keep their choice across devices.</p>
+    <h2 id="ui-h">Pages, search and themes</h2>
+    <p>Pages are rendered on the server and work without JavaScript. Search suggests pages while you type. The layout adapts to phone screens.</p>
+    <p>Each reader can choose light or dark mode and a color for the top bar. For signed-in users, the choice is saved to their account.</p>
   </div>
   <img class="phone" src="/shots/mobile-light.webp" width="390" height="844" loading="lazy" alt="The weekly schedule page on a phone, with the yellow top bar and a four-column table.">
 </section>
 
 <section class="wrap block plugins" aria-labelledby="plugins-h">
-  <h2 id="plugins-h">The plugins you run, with their settings</h2>
-  <p>kudowiki implements these DokuWiki plugins itself and reads their configuration and data files, so both sides agree.</p>
+  <h2 id="plugins-h">Supported DokuWiki plugins</h2>
+  <p>kudowiki has its own implementations of these plugins. It reads their settings from DokuWiki's configuration and uses their data files.</p>
   <dl class="pairs">
-    <div><dt>gitbacked</dt><dd>Commits every page and media change with the same author and message format, then pushes.</dd></div>
-    <div><dt>move</dt><dd>Renames pages and rewrites the links to them, and finishes moves DokuWiki left pending.</dd></div>
+    <div><dt>gitbacked</dt><dd>Commits each page and media change to the configured Git repository and pushes it, with the plugin's author and message format.</dd></div>
+    <div><dt>move</dt><dd>Renames pages and updates the links to them. It also completes moves that DokuWiki's move plugin left unfinished.</dd></div>
     <div><dt>nspages</dt><dd>The <code>&lt;nspages&gt;</code> syntax.</dd></div>
-    <div><dt>preregister</dt><dd>Registration with an emailed confirmation link and its card-matching captcha.</dd></div>
-    <div><dt>captcha</dt><dd>Challenges on registration, password reset, anonymous edits and repeated failed logins.</dd></div>
-    <div><dt>jsonrpc</dt><dd>DokuWiki's JSON-RPC API, version 14, for existing clients. A JSON REST API sits under <code>/api/</code>.</dd></div>
+    <div><dt>preregister</dt><dd>Registration with a confirmation link sent by email, and the plugin's card-matching captcha.</dd></div>
+    <div><dt>captcha</dt><dd>A challenge on registration, password reset and anonymous edits, and on login after failed attempts.</dd></div>
+    <div><dt>jsonrpc</dt><dd>DokuWiki's JSON-RPC API, version 14, for existing scripts and clients. kudowiki also has a JSON REST API under <code>/api/</code>.</dd></div>
   </dl>
 </section>
 
 <section class="wrap block run" id="run" aria-labelledby="run-h">
   <h2 id="run-h">Run it</h2>
-  <p>Mount the DokuWiki directory that contains <code>conf/</code> and <code>data/</code>. The container runs as <code>www-data</code>, the owner of the files in DokuWiki's usual images.</p>
+  <p>Mount the DokuWiki directory that contains <code>conf/</code> and <code>data/</code>. The container runs as <code>www-data</code> (user ID 33), which owns the files in the common DokuWiki Docker images.</p>
 <pre class="cmd"><code>git clone https://github.com/starsong-consulting/kudowiki
 docker build -t kudowiki kudowiki
 docker run -p 8080:8080 -v /path/to/dokuwiki:/var/www/html kudowiki</code></pre>
-  <p>To try it next to a running DokuWiki, serve it under a path such as <code>/kudo/</code> with <code>KUDO_BASE=/kudo/</code>. Both wikis then read and write the same pages, and an edit in either shows up in the other. The repository has a Docker Compose file for exactly that setup and a drop-in replacement for a <code>dokuwiki</code> service.</p>
-  <p>Without Docker, you need Node.js 24: <code>npm ci &amp;&amp; npm run build &amp;&amp; KUDO_ROOT=/path/to/dokuwiki npm start</code>.</p>
+  <p>To try it next to a running DokuWiki, serve it under a path such as <code>/kudo/</code> with <code>KUDO_BASE=/kudo/</code>. Edits made in either wiki appear in the other. The <code>deploy/</code> directory in the repository has Docker Compose files for this setup and for replacing a <code>dokuwiki</code> service.</p>
+  <p>Without Docker, with Node.js 24: <code>npm ci &amp;&amp; npm run build &amp;&amp; KUDO_ROOT=/path/to/dokuwiki npm start</code>.</p>
 </section>
 
 <section class="wrap block gaps" aria-labelledby="gaps-h">
-  <h2 id="gaps-h">What is different, and what is missing</h2>
+  <h2 id="gaps-h">Differences from DokuWiki</h2>
   <ul>
-    <li>kudowiki keeps its own search index in memory. DokuWiki's index picks up pages saved by kudowiki the next time DokuWiki shows them.</li>
+    <li>kudowiki keeps its own search index in memory and does not update DokuWiki's. DokuWiki indexes a page saved by kudowiki the next time it displays that page.</li>
     <li>Missing pages answer with HTTP 404.</li>
-    <li>External images redirect to their source instead of going through DokuWiki's download cache.</li>
-    <li>Not built yet: the <code>{{rss&gt;...}}</code> syntax, DokuWiki's admin pages for configuration, users, ACLs and extensions, and XML-RPC. Keep DokuWiki around for those.</li>
+    <li>External images are redirected to their source. DokuWiki's download cache for them is not used.</li>
+    <li>Not built yet: the <code>{{rss&gt;...}}</code> syntax, DokuWiki's admin pages for configuration, users, ACLs and extensions, and XML-RPC. For these, use DokuWiki on the same installation.</li>
   </ul>
-  <p>kudowiki is free software under the GNU General Public License, version 2, like DokuWiki, from which its parser, renderer and storage code are ported. It is not made by the DokuWiki project.</p>
+  <p>kudowiki is free software under the GNU General Public License, version 2. Its parser, renderer and storage code are ported from DokuWiki. kudowiki is not a DokuWiki project.</p>
 </section>
 
 </main>
