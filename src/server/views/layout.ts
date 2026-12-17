@@ -59,7 +59,7 @@ function speculationRules(base: string): string {
 
 function isCurrentNs(node: TreeNode, pageId: string): boolean {
   const leaf = node.id.slice(node.id.lastIndexOf(':') + 1);
-  return pageId === `${node.id}:start` || pageId === `${node.id}:${leaf}`;
+  return pageId === node.id || pageId === `${node.id}:start` || pageId === `${node.id}:${leaf}`;
 }
 
 export function renderTree(nodes: TreeNode[], base: string, pageId: string, depth = 0): string {

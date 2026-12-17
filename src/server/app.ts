@@ -240,8 +240,10 @@ export class App {
         }
       }
     }
+    // A page next to a namespace of the same name is that namespace's start page: the folder row stands for both.
+    const rows = pages.filter((n) => !(spaces.has(n.id) && this.resolveStart(n.id) === n.id));
     const byTitle = (a: TreeNode, b: TreeNode) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true });
-    return [...[...spaces.values()].sort(byTitle), ...pages.sort(byTitle)];
+    return [...[...spaces.values()].sort(byTitle), ...rows.sort(byTitle)];
   }
 
   tree(id: string, who: Identity): TreeNode[] {

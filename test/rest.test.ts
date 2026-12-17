@@ -170,6 +170,13 @@ test('helper endpoints', async () => {
   assert.equal((await api('/nope')).status, 404);
 });
 
+test('a page next to a namespace of the same name appears once in the tree', async () => {
+  await put('/pages/treetest/parent', { text: 'Parent\n' });
+  await put('/pages/treetest/parent/child', { text: 'Child\n' });
+  const tree = await api('/tree?ns=treetest', { user: 'bob' });
+  assert.deepEqual(tree.json.map((n: any) => `${n.kind}:${n.id}`), ['ns:treetest:parent']);
+});
+
 test('display preferences are stored per user and rendered into the page', async () => {
   assert.equal((await api('/prefs', { user: 'bob' })).json, null);
   assert.equal((await put('/prefs', { theme: 'dark', accent: 'pink' })).status, 400);
